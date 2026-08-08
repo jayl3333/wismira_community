@@ -1,0 +1,68 @@
+/** Chinese (Simplified) translations for wismira. */
+const zh = {
+  nav: {
+    home: "首页",
+    companies: "企业名录",
+    suppliers: "供应商",
+    datasets: "数据集",
+    knowledge: "知识库",
+    about: "关于",
+    search: "搜索",
+    searchPlaceholder: "搜索供应商、企业、数据集……",
+    quickSearch: "快速搜索：",
+  },
+  hero: {
+    badge: "wismira 具身数据社区",
+    headline1: "连接具身数据",
+    headline2: "加速智能进化",
+    subtitle: "面向机器人、具身智能行业的数据协作社区 — 展示入驻企业、供应商、数据集资源，连接产业各方力量。",
+    ctaCompanies: "浏览企业名录",
+    ctaDatasets: "探索数据集",
+    statCompanies: "入驻企业",
+    statSuppliers: "认证供应商",
+    statDatasets: "数据集资源",
+    scrollHint: "向下滚动探索",
+  },
+  home: {
+    quickEntry: "快速进入",
+    quickEntryTitle: "选择你感兴趣的方向",
+    quickEntryDesc: "一站连接具身数据产业各方力量，找到你需要的数据、工具与合作伙伴。",
+    platformTitle: "平台能力",
+    platformSubtitle: "社区连接的核心能力",
+    platformDesc: "从数据采集到标注质检，从仿真生成到真机验证 — 全链路能力覆盖。",
+    ctaTitle: "加入 wismira 具身数据社区",
+    ctaDesc: "无论你是数据采购企业、采集供应商，还是高校科研团队 — 这里都有你的位置。",
+    ctaCompanies: "浏览企业名录 →",
+    ctaSuppliers: "探索供应商 →",
+  },
+  footer: {
+    tagline: "汇聚具身数据产业力量，共建开放协作社区。",
+    copyright: "© 2026 wismira 具身数据社区 · 数据驱动 · 开放协作",
+  },
+  admin: {
+    dashboard: "管理概览",
+    supplier: "供应商管理",
+    company: "企业管理",
+    dataset: "数据集管理",
+    assets: "图片资源管理",
+    backToSite: "返回前台",
+    mockMode: "mock 模式",
+  },
+  common: {
+    viewDetail: "详情",
+    back: "返回",
+    save: "保存",
+    copyLink: "复制链接",
+    report: "举报",
+    favorite: "收藏",
+    unfavorite: "取消收藏",
+    search: "搜索",
+    filter: "筛选",
+    clear: "清除",
+    noData: "暂无数据",
+    loadMore: "加载更多",
+  },
+};
+
+export default zh;
+export type Translations = typeof zh;

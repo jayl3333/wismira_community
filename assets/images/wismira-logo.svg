@@ -1,0 +1,20 @@
+<svg width="256" height="256" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- wismira logo — stylized "W" + data-node motif for embodied data community -->
+  <!-- Background circle (optional, for avatar contexts) -->
+  <circle cx="128" cy="128" r="120" fill="transparent" />
+  <!-- Central "W" shape — two overlapping chevrons suggesting connection + data flow -->
+  <path
+    d="M64 72 L96 128 L112 96 L128 144 L144 88 L160 128 L192 72"
+    stroke="currentColor"
+    stroke-width="12"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    fill="none"
+  />
+  <!-- Data nodes (dots at key points) -->
+  <circle cx="96" cy="128" r="8" fill="currentColor" />
+  <circle cx="128" cy="144" r="8" fill="currentColor" />
+  <circle cx="160" cy="128" r="8" fill="currentColor" />
+  <!-- Outer ring — community / network -->
+  <circle cx="128" cy="128" r="112" stroke="currentColor" stroke-width="4" fill="none" opacity="0.35" />
+</svg>

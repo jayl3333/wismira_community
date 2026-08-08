@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Start-Process \"http://localhost:5173/prosthetics-hero/\")",
+      "WebFetch(domain:robotdata.jdcloud.com)",
+      "PowerShell(npx playwright install chromium 2>&1)",
+      "PowerShell($response = Invoke-WebRequest -Uri \"https://robotdata.jdcloud.com/market\" -UseBasicParsing -TimeoutSec 15; $response.Content.Substring\\(0, [Math]::Min\\(30000, $response.Content.Length\\)\\))",
+      "Bash(npx playwright *)",
+      "PowerShell(Start-Process \"http://localhost:5174/prosthetics-hero/\")",
+      "PowerShell(Start-Process \"http://localhost:5174/prosthetics-hero/#/admin/dashboard\")",
+      "PowerShell(Start-Process \"http://localhost:5174/prosthetics-hero/#/knowledge\")"
+    ]
+  }
+}

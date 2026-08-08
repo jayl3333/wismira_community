@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Database, FileText, Video, MessageCircle, type LucideIcon } from "lucide-react";
+import { Database, FileText, Video, MessageCircle, ExternalLink, type LucideIcon } from "lucide-react";
 import { KNOWLEDGE_CATS, KNOWLEDGE_ITEMS } from "../data";
 
 const ICONS: Record<string, LucideIcon> = {
@@ -19,9 +19,8 @@ export default function KnowledgeBase() {
   }, []);
 
   const list = useMemo(
-    () =>
-      active ? KNOWLEDGE_ITEMS.filter((i) => i.cat === active) : KNOWLEDGE_ITEMS,
-    [active]
+    () => (active ? KNOWLEDGE_ITEMS.filter((i) => i.cat === active) : KNOWLEDGE_ITEMS),
+    [active],
   );
 
   return (
@@ -34,19 +33,15 @@ export default function KnowledgeBase() {
             <button
               key={cat.key}
               onClick={() => setActive(active === cat.key ? null : cat.key)}
-              className={`flex flex-col items-start gap-2 rounded-card border bg-white p-5 text-left shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lift ${
-                active === cat.key ? "border-blue-400" : "border-gray-100"
-              }`}
+              className={"flex flex-col items-start gap-2 rounded-card border bg-white dark:bg-gray-800 p-5 text-left shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lift " + (
+                active === cat.key ? "border-blue-400 dark:border-blue-500" : "border-gray-100 dark:border-gray-700"
+              )}
             >
-              <span className="flex h-9 w-9 items-center justify-center rounded-card bg-blue-50 text-blue-500">
+              <span className="flex h-9 w-9 items-center justify-center rounded-card bg-blue-50 dark:bg-blue-900/30 text-blue-500 dark:text-blue-400">
                 <Icon size={18} strokeWidth={2} />
               </span>
-              <span className="text-[13px] font-medium text-gray-900">
-                {cat.label}
-              </span>
-              <span className="text-[12px] text-gray-500">
-                {counts[cat.key] ?? 0} 篇
-              </span>
+              <span className="text-[13px] font-medium text-gray-900 dark:text-gray-100">{cat.label}</span>
+              <span className="text-[12px] text-gray-500 dark:text-gray-400">{counts[cat.key] ?? 0} 篇</span>
             </button>
           );
         })}
@@ -56,52 +51,47 @@ export default function KnowledgeBase() {
       <div className="mb-5 flex gap-2 overflow-x-auto pb-1">
         <button
           onClick={() => setActive(null)}
-          className={`shrink-0 rounded-full px-4 py-2 text-[12px] font-medium transition-colors duration-200 ${
-            active === null
-              ? "bg-blue-500 text-white"
-              : "bg-cream-pill text-gray-700 hover:text-gray-900"
-          }`}
-        >
-          全部
-        </button>
+          className={"shrink-0 rounded-full px-4 py-2 text-[12px] font-medium transition-colors duration-200 " + (
+            active === null ? "bg-blue-500 text-white" : "bg-cream-pill dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100"
+          )}
+        >全部</button>
         {KNOWLEDGE_CATS.map((cat) => (
           <button
             key={cat.key}
             onClick={() => setActive(cat.key)}
-            className={`shrink-0 rounded-full px-4 py-2 text-[12px] font-medium transition-colors duration-200 ${
-              active === cat.key
-                ? "bg-blue-500 text-white"
-                : "bg-cream-pill text-gray-700 hover:text-gray-900"
-            }`}
-          >
-            {cat.label}
-          </button>
+            className={"shrink-0 rounded-full px-4 py-2 text-[12px] font-medium transition-colors duration-200 " + (
+              active === cat.key ? "bg-blue-500 text-white" : "bg-cream-pill dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100"
+            )}
+          >{cat.label}</button>
         ))}
       </div>
 
       {/* Knowledge list */}
-      <div className="overflow-hidden rounded-card border border-gray-100 bg-white shadow-soft">
+      <div className="overflow-hidden rounded-card border border-gray-100 dark:border-gray-700 bg-white dark:bg-gray-800 shadow-soft">
         {list.map((item, idx) => {
           const cat = KNOWLEDGE_CATS.find((c) => c.key === item.cat);
-          const Icon = cat ? ICONS[cat.key] ?? FileText : FileText;
+          const Icon = cat ? (ICONS[cat.key] ?? FileText) : FileText;
           return (
             <a
               key={idx}
-              href="#/"
-              className="flex items-center gap-4 border-b border-gray-100 px-5 py-4 transition-colors duration-200 last:border-b-0 hover:bg-cream"
+              href={item.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-4 border-b border-gray-100 dark:border-gray-700 px-5 py-4 transition-colors duration-200 last:border-b-0 hover:bg-cream dark:hover:bg-gray-700/50 group"
             >
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-card bg-blue-50 text-blue-500">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-card bg-blue-50 dark:bg-blue-900/30 text-blue-500 dark:text-blue-400">
                 <Icon size={16} strokeWidth={2} />
               </span>
               <div className="min-w-0 flex-1">
-                <div className="truncate text-[14px] font-medium text-gray-900">
+                <div className="truncate text-[14px] font-medium text-gray-900 dark:text-gray-100 group-hover:text-blue-500 dark:group-hover:text-blue-400 transition-colors">
                   {item.title}
                 </div>
-                <div className="mt-0.5 text-[12px] text-gray-500">
+                <div className="mt-0.5 text-[12px] text-gray-500 dark:text-gray-400">
                   {item.source} · {item.date}
                 </div>
               </div>
-              <span className="shrink-0 text-[12px] text-gray-500">
+              <ExternalLink size={12} className="shrink-0 text-gray-300 dark:text-gray-600 group-hover:text-blue-400 transition-colors" />
+              <span className="shrink-0 text-[12px] text-gray-400 dark:text-gray-500">
                 {item.reads.toLocaleString()} 阅读
               </span>
             </a>

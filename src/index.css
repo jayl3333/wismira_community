@@ -12,3 +12,24 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
+
+/* Dark mode body background */
+.dark body,
+body.dark,
+html.dark body {
+  background-color: #0f172a;
+}
+
+/* Swiper overrides — dark mode */
+.dark .swiper-button-next,
+.dark .swiper-button-prev {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.dark .swiper-pagination-bullet {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.dark .swiper-pagination-bullet-active {
+  background: #2dd4bf;
+}
