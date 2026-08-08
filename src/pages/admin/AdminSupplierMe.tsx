@@ -4,13 +4,20 @@ import AdminLayout from "../../components/admin/AdminLayout";
 import { useAuth } from "../../hooks/useAuth";
 import { useSupplierStore } from "../../data/SupplierStore";
 import { useToast } from "../../components/Toast";
+import { RefreshCw } from "lucide-react";
 import { TAG_POOL } from "../../data/tagPool";
 
 export default function AdminSupplierMePage() {
   const { mySupplierId, role } = useAuth();
-  const { suppliers, update } = useSupplierStore();
+  const { suppliers, update, setStatus } = useSupplierStore();
   const supplier = suppliers.find((s) => s.id === mySupplierId);
   const { toast } = useToast();
+
+  const handleResubmit = () => {
+    if (!supplier) return;
+    setStatus(supplier.id, "pending");
+    toast("已重新提交审核，请等待管理员审核");
+  };
   const allTechTags = TAG_POOL.find((c) => c.key === "tech")?.tags ?? [];
 
   const [form, setForm] = useState({
@@ -36,9 +43,18 @@ export default function AdminSupplierMePage() {
   return (
     <AdminLayout active="supplier-me">
       <div className="max-w-2xl">
-        {role === "supplier_pending" && (
+        {supplier.auditStatus === "pending" && (
           <div className="mb-5 rounded-xl border border-amber-200 dark:border-amber-700 bg-amber-50 dark:bg-amber-900/20 p-4 text-[13px] text-amber-700 dark:text-amber-400">
-            ⚠️ 你的供应商账号正在审核中。审核通过后，你的供应商页面将在社区前台展示。当前你可以编辑资料，但更改需在审核通过后生效。
+            ⚠️ 你的供应商账号正在审核中。审核通过后，你的供应商页面将在社区前台展示。
+          </div>
+        )}
+        {supplier.auditStatus === "rejected" && (
+          <div className="mb-5 rounded-xl border border-red-200 dark:border-red-700 bg-red-50 dark:bg-red-900/20 p-4">
+            <div className="text-[13px] font-medium text-red-700 dark:text-red-400">你的供应商申请已被驳回</div>
+            <p className="mt-1 text-[12px] text-red-600 dark:text-red-500">请修改资料后重新提交审核。</p>
+            <button onClick={handleResubmit} className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-red-500 px-4 py-2 text-[12px] font-medium text-white hover:bg-red-600 transition-colors">
+              <RefreshCw size={13} /> 重新提交审核
+            </button>
           </div>
         )}
 

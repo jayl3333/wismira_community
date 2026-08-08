@@ -119,6 +119,28 @@ export default function RegisterPage() {
               </div>
             </div>
 
+            {/* 主营场景 */}
+            <div>
+              <label className="mb-1.5 text-[13px] font-medium text-gray-700 dark:text-gray-300">主营业务场景（可多选）</label>
+              <div className="flex flex-wrap gap-1.5">
+                {(TAG_POOL.find((c) => c.key === "scenario")?.tags ?? []).map((t) => (
+                  <button key={t} type="button" onClick={() => { setForm((f) => ({ ...f, scenarioTags: f.scenarioTags?.includes(t) ? f.scenarioTags.filter((x: string) => x !== t) : [...(f.scenarioTags ?? []), t] })); }}
+                    className={"rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors " + ((form as any).scenarioTags?.includes(t) ? "bg-amber-500 text-white" : "bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600")}>{t}</button>
+                ))}
+              </div>
+            </div>
+
+            {/* 硬件能力 */}
+            <div>
+              <label className="mb-1.5 text-[13px] font-medium text-gray-700 dark:text-gray-300">硬件设备能力（可多选）</label>
+              <div className="flex flex-wrap gap-1.5">
+                {(TAG_POOL.find((c) => c.key === "hardware")?.tags ?? []).map((t) => (
+                  <button key={t} type="button" onClick={() => { setForm((f) => ({ ...f, hardwareTags: f.hardwareTags?.includes(t) ? f.hardwareTags.filter((x: string) => x !== t) : [...(f.hardwareTags ?? []), t] })); }}
+                    className={"rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors " + ((form as any).hardwareTags?.includes(t) ? "bg-teal-500 text-white" : "bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600")}>{t}</button>
+                ))}
+              </div>
+            </div>
+
             <div>
               <label className="mb-1.5 text-[13px] font-medium text-gray-700 dark:text-gray-300">场地描述</label>
               <textarea value={form.siteDesc} onChange={(e) => setForm({ ...form, siteDesc: e.target.value })}

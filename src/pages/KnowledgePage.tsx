@@ -18,7 +18,11 @@ export default function KnowledgePage({ onSelect }: Props) {
       const q = search.toLowerCase();
       list = list.filter((a) => a.title.toLowerCase().includes(q) || a.summary.toLowerCase().includes(q) || a.tags.some((t) => t.toLowerCase().includes(q)));
     }
-    return list.sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
+    return list.sort((a, b) => {
+      if (a.pinned && !b.pinned) return -1;
+      if (!a.pinned && b.pinned) return 1;
+      return new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime();
+    });
   }, [activeCat, search]);
 
   const counts = useMemo(() => {
@@ -66,6 +70,7 @@ export default function KnowledgePage({ onSelect }: Props) {
                 </div>
                 <div className="flex flex-col flex-1 p-5">
                   <div className="flex items-center gap-2 mb-2">
+                    {a.pinned && <span className="rounded-full bg-amber-50 dark:bg-amber-900/30 px-2 py-0.5 text-[10px] font-medium text-amber-600 dark:text-amber-400">📌 置顶</span>}
                     <span className="rounded-full bg-blue-50 dark:bg-blue-900/30 px-2 py-0.5 text-[10px] font-medium text-blue-600 dark:text-blue-400">
                       {ARTICLE_CATEGORIES.find((c) => c.key === a.category)?.label ?? a.category}
                     </span>

@@ -123,6 +123,50 @@ export default function Home() {
         </AnimateSection>
       </section>
 
+      {/* ─── 供应商入驻 CTA — 醒目入口 ─── */}
+      <section className="bg-cream dark:bg-gray-900 px-6 py-8 sm:px-12 md:px-20 lg:px-28">
+        <AnimateSection>
+          <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-blue-600 via-blue-500 to-teal-500 p-8 sm:p-10 lg:p-12">
+            {/* Decorative circles */}
+            <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/10" />
+            <div className="absolute -left-6 -bottom-6 h-24 w-24 rounded-full bg-white/8" />
+            <div className="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+              <div className="flex-1">
+                <span className="inline-block rounded-full bg-white/20 px-3 py-1 text-[11px] font-medium text-white mb-3 backdrop-blur-sm">
+                  🚀 供应商招募
+                </span>
+                <h2 className="text-[1.5rem] font-bold text-white sm:text-[1.75rem] lg:text-[2rem] leading-tight">
+                  拥有采集能力、数据集或场地设备？
+                </h2>
+                <p className="mt-3 text-[14px] text-white/80 max-w-lg leading-relaxed">
+                  入驻 wismira 具身数据社区，展示你的数据采集服务、仿真平台、标注能力或场地设备资源。连接行业头部企业与科研机构，获取商业合作机会。
+                </p>
+                <div className="mt-4 flex flex-wrap gap-3 text-[13px] text-white/70">
+                  <span>✅ 免费入驻展示</span>
+                  <span>✅ 平台审核认证</span>
+                  <span>✅ 直达企业客户</span>
+                  <span>✅ 数据集变现</span>
+                </div>
+              </div>
+              <div className="flex shrink-0 flex-col sm:flex-row gap-3">
+                <a
+                  href="#/register"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-8 py-3.5 text-[15px] font-bold text-blue-600 hover:bg-white/95 transition-all hover:shadow-lg hover:shadow-white/20 hover:-translate-y-0.5"
+                >
+                  立即入驻 →
+                </a>
+                <a
+                  href="#/suppliers"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-white/40 bg-transparent px-8 py-3.5 text-[15px] font-bold text-white hover:bg-white/10 transition-all hover:border-white/60"
+                >
+                  查看已有供应商
+                </a>
+              </div>
+            </div>
+          </div>
+        </AnimateSection>
+      </section>
+
       {/* Hardware / platform showcase — JD Cloud alternating layout */}
       <section className="border-t border-gray-100 dark:border-gray-700 bg-white dark:bg-gray-800 px-6 py-16 sm:px-12 md:px-20 lg:px-28">
         <AnimateSection>

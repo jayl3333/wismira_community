@@ -20,6 +20,7 @@ export default function Navbar({ active, onOpenLogin }: Props) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  const [searchScope, setSearchScope] = useState("all");
   const [scrolled, setScrolled] = useState(false);
   const { theme, toggle: toggleTheme } = useDarkMode();
   const { locale, toggleLocale } = useI18n();
@@ -36,7 +37,8 @@ export default function Navbar({ active, onOpenLogin }: Props) {
     e.preventDefault();
     const q = searchQuery.trim();
     if (!q) return;
-    window.location.hash = "#/datasets?q=" + encodeURIComponent(q);
+    const scopeMap: Record<string, string> = { all: "datasets", suppliers: "suppliers", companies: "companies", knowledge: "knowledge" };
+    window.location.hash = "#/" + (scopeMap[searchScope] ?? "datasets") + "?q=" + encodeURIComponent(q);
     setSearchOpen(false);
     setSearchQuery("");
   };
@@ -142,16 +144,25 @@ export default function Navbar({ active, onOpenLogin }: Props) {
         </div>
       </nav>
 
-      {/* Search dropdown */}
+      {/* Search dropdown with scope */}
       {searchOpen && (
-        <div className="fixed top-16 right-4 z-50 w-[min(90vw,420px)] sm:right-8 sm:top-20">
+        <div className="fixed top-16 right-4 z-50 w-[min(90vw,440px)] sm:right-8 sm:top-20">
           <form onSubmit={handleSearch} className="rounded-2xl shadow-lift p-4 bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700">
-            <div className="relative">
-              <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
-              <input type="text" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="搜索供应商、企业、数据集……"
-                className="w-full rounded-full border border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 pl-10 pr-4 py-2.5 text-[13px] text-gray-900 dark:text-gray-100 outline-none focus:border-blue-500"
-                autoFocus />
+            <div className="flex gap-2">
+              <div className="relative flex-1">
+                <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+                <input type="text" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="搜索……" autoFocus
+                  className="w-full rounded-full border border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 pl-10 pr-4 py-2.5 text-[13px] text-gray-900 dark:text-gray-100 outline-none focus:border-blue-500" />
+              </div>
+              <select value={searchScope} onChange={(e) => setSearchScope(e.target.value)}
+                className="shrink-0 rounded-full border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 px-3 text-[12px] text-gray-700 dark:text-gray-300 outline-none">
+                <option value="all">全部</option>
+                <option value="suppliers">供应商</option>
+                <option value="companies">企业</option>
+                <option value="datasets">数据集</option>
+                <option value="knowledge">知识库</option>
+              </select>
             </div>
             <div className="mt-3 flex flex-wrap gap-1.5">
               <span className="text-[11px] text-gray-400 dark:text-gray-500">快速搜索：</span>

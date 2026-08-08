@@ -11,8 +11,7 @@ export const MOCK_DATASETS: Dataset[] = [
     id: "ds-001",
     supplierId: "sup-001",
     name: "双臂操作抓取数据集 v3",
-    shortDesc:
-      "包含 5 万组双臂协同抓取样本，覆盖 200+ 日常物品，含 RGB-D 与力觉真值。",
+    shortDesc: "包含 5 万组双臂协同抓取样本，覆盖 200+ 日常物品，含 RGB-D 与力觉真值。",
     detail:
       "该数据集由深蓝数据工场在标准化采集实验室中录制，使用两台 Franka Emika Panda 机械臂同步操作。每一条样本包含：4 视角 RGB-D 视频流（RealSense D435i）、机械臂关节角度与力矩、ATI 六维力/力矩传感器读数、物体 6D 位姿真值（OptiTrack 捕捉）。\n\n数据经过严格质检，标注了抓取成功/失败标签、操作动作类型（抓取、放置、推、拉、旋转）、操作物体类别。适用于端到端 VLA 模型训练、抓取策略评估、Sim2Real 迁移验证。",
     modalities: ["RGB-D", "力觉", "关节角度"],
@@ -37,7 +36,9 @@ export const MOCK_DATASETS: Dataset[] = [
       `}`,
     tags: ["数据采集", "RGB-D", "力觉"],
     scenarioTags: ["实验室研究", "工业制造"],
-    pvCount: 4820,
+    relatedArticleIds: ["ka-001"], version: "3.0",
+    versions: [{ version: "1.0", date: "2025-06", changes: "初始版本：2万组基础抓取样本", sampleCount: 20000 }, { version: "2.0", date: "2025-12", changes: "新增100+物体类别，增加力觉真值", sampleCount: 35000 }, { version: "3.0", date: "2026-03", changes: "扩展至5万组，增加OptiTrack位姿真值", sampleCount: 50000 }],
+    sampleDownloadUrl: "https://example.com/samples/ds-001-sample.zip", pvCount: 4820,
   },
   {
     id: "ds-002",
@@ -69,7 +70,9 @@ export const MOCK_DATASETS: Dataset[] = [
       `}`,
     tags: ["数据采集", "触觉"],
     scenarioTags: ["实验室研究", "人机协作"],
-    pvCount: 3150,
+    relatedArticleIds: ["ka-001"], version: "1.0",
+    versions: [{ version: "1.0", date: "2026-01", changes: "初始版本：8000条灵巧手操作轨迹", sampleCount: 8000 }],
+    sampleDownloadUrl: undefined, pvCount: 3150,
   },
   {
     id: "ds-003",
@@ -100,7 +103,9 @@ export const MOCK_DATASETS: Dataset[] = [
       `}`,
     tags: ["RGB-D", "多模态", "科研合作"],
     scenarioTags: ["实验室研究", "科研教育"],
-    pvCount: 2100,
+    relatedArticleIds: ["ka-004"], version: "2.0",
+    versions: [{ version: "1.0", date: "2025-09", changes: "初始版本：6台相机录制", sampleCount: 6000 }, { version: "2.0", date: "2026-02", changes: "扩展至8台相机，新增相机标定数据", sampleCount: 12000 }],
+    sampleDownloadUrl: "https://example.com/samples/ds-003-sample.zip", pvCount: 2100,
   },
   {
     id: "ds-004",
@@ -132,7 +137,9 @@ export const MOCK_DATASETS: Dataset[] = [
       `}`,
     tags: ["仿真生成", "Sim2Real", "域随机化"],
     scenarioTags: ["工业制造", "仓储物流"],
-    pvCount: 6100,
+    relatedArticleIds: ["ka-002"], version: "1.0",
+    versions: [{ version: "1.0", date: "2026-04", changes: "初始版本：百万级仿真抓取样本", sampleCount: 1000000 }],
+    sampleDownloadUrl: undefined, pvCount: 6100,
   },
   {
     id: "ds-005",
@@ -164,7 +171,9 @@ export const MOCK_DATASETS: Dataset[] = [
       `}`,
     tags: ["仿真生成", "多模态"],
     scenarioTags: ["家庭服务", "科研教育"],
-    pvCount: 2800,
+    relatedArticleIds: [], version: "1.0",
+    versions: [{ version: "1.0", date: "2026-05", changes: "初始版本：20万组家庭场景交互数据", sampleCount: 200000 }],
+    sampleDownloadUrl: "https://example.com/samples/ds-005-sample.zip", pvCount: 2800,
   },
   {
     id: "ds-006",
@@ -195,7 +204,9 @@ export const MOCK_DATASETS: Dataset[] = [
       `}`,
     tags: ["触觉", "力觉", "科研合作"],
     scenarioTags: ["实验室研究"],
-    pvCount: 1600,
+    relatedArticleIds: ["ka-004", "ka-005"], version: "1.0",
+    versions: [{ version: "1.0", date: "2026-02", changes: "初始版本：5万组触觉标定样本", sampleCount: 50000 }],
+    sampleDownloadUrl: "https://example.com/samples/ds-006-sample.zip", pvCount: 1600,
   },
 ];
 

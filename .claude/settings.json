@@ -8,7 +8,11 @@
       "Bash(npx playwright *)",
       "PowerShell(Start-Process \"http://localhost:5174/prosthetics-hero/\")",
       "PowerShell(Start-Process \"http://localhost:5174/prosthetics-hero/#/admin/dashboard\")",
-      "PowerShell(Start-Process \"http://localhost:5174/prosthetics-hero/#/knowledge\")"
+      "PowerShell(Start-Process \"http://localhost:5174/prosthetics-hero/#/knowledge\")",
+      "Bash(git commit -m 'feat: wismira具身数据社区 v2.0 完整业务闭环 *)",
+      "PowerShell(Start-Process \"http://localhost:5175/prosthetics-hero/\")",
+      "PowerShell(Start-Process \"http://localhost:5175/prosthetics-hero/#/knowledge\")",
+      "PowerShell(Start-Process \"http://localhost:5175/prosthetics-hero/#/datasets\")"
     ]
   }
 }

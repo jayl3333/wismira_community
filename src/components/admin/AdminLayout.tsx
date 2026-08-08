@@ -2,20 +2,23 @@ import { useState } from "react";
 import {
   LayoutDashboard, Building2, Truck, Database, Image, Users,
   ChevronLeft, LogOut, Menu, ShieldCheck, FileEdit, ListFilter,
-  Mail, BookOpen,
+  Mail, BookOpen, Tag, Link2,
   type LucideIcon,
 } from "lucide-react";
 import Logo from "../Logo";
-import { useAuth, adminRouteGuard } from "../../hooks/useAuth";
+import { useAuth } from "../../hooks/useAuth";
 import { UserRole, ROLE_LABELS } from "../../types/admin";
+import { MOCK_MESSAGES } from "../../data/mockMessages";
 
-type MenuItem = { key: string; label: string; icon: LucideIcon; href: string; roles: UserRole[] };
+type MenuItem = { key: string; label: string; icon: LucideIcon; href: string; roles: UserRole[]; badge?: boolean };
 
 const ALL_MENUS: MenuItem[] = [
   // 管理员 + 已审核供应商共用
   { key: "dashboard", label: "管理概览", icon: LayoutDashboard, href: "#/admin/dashboard", roles: [UserRole.ADMIN, UserRole.SUPPLIER_APPROVED] },
   // 管理员专属
   { key: "audit", label: "审核中心", icon: ShieldCheck, href: "#/admin/audit", roles: [UserRole.ADMIN] },
+  { key: "tags", label: "标签管理", icon: Tag, href: "#/admin/tags", roles: [UserRole.ADMIN] },
+  { key: "links", label: "链接管理", icon: Link2, href: "#/admin/links", roles: [UserRole.ADMIN] },
   { key: "company", label: "企业管理", icon: Building2, href: "#/admin/company", roles: [UserRole.ADMIN] },
   { key: "supplier-manage", label: "供应商管理", icon: Truck, href: "#/admin/supplier-manage", roles: [UserRole.ADMIN] },
   { key: "dataset-manage", label: "数据集管理", icon: Database, href: "#/admin/dataset-manage", roles: [UserRole.ADMIN] },
@@ -25,7 +28,7 @@ const ALL_MENUS: MenuItem[] = [
   { key: "supplier-me", label: "我的供应商资料", icon: FileEdit, href: "#/admin/supplier-me", roles: [UserRole.SUPPLIER_APPROVED, UserRole.SUPPLIER_PENDING] },
   { key: "dataset-my", label: "我的数据集", icon: ListFilter, href: "#/admin/dataset-my", roles: [UserRole.SUPPLIER_APPROVED, UserRole.SUPPLIER_PENDING] },
   // 消息 & 知识（管理员+供应商）
-  { key: "message", label: "消息中心", icon: Mail, href: "#/admin/message", roles: [UserRole.ADMIN, UserRole.SUPPLIER_APPROVED] },
+  { key: "message", label: "消息中心", icon: Mail, href: "#/admin/message", roles: [UserRole.ADMIN, UserRole.SUPPLIER_APPROVED], badge: true },
   { key: "knowledge", label: "知识管理", icon: BookOpen, href: "#/admin/knowledge", roles: [UserRole.ADMIN, UserRole.SUPPLIER_APPROVED] },
 ];
 
@@ -34,6 +37,7 @@ type Props = { active: string; children: React.ReactNode };
 export default function AdminLayout({ active, children }: Props) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const { user, role, logout, mySupplierId } = useAuth();
+  const unreadCount = MOCK_MESSAGES.filter((m) => !m.read).length;
 
   // 过滤当前角色可看到的菜单
   const visibleMenus = ALL_MENUS.filter((m) => m.roles.includes(role));
@@ -63,12 +67,15 @@ export default function AdminLayout({ active, children }: Props) {
         <nav className="flex-1 px-3 py-3 space-y-1 overflow-y-auto">
           {visibleMenus.map((item) => (
             <a key={item.key} href={item.href} onClick={() => setSidebarOpen(false)}
-              className={"flex items-center gap-3 rounded-lg px-3 py-2.5 text-[13px] font-medium transition-colors " + (
+              className={"flex items-center gap-3 rounded-lg px-3 py-2.5 text-[13px] font-medium transition-colors relative " + (
                 active === item.key
                   ? "bg-blue-50 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400"
                   : "text-gray-600 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-800"
               )}>
               <item.icon size={18} /> {item.label}
+              {item.badge && unreadCount > 0 && (
+                <span className="ml-auto flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1.5 text-[10px] font-bold text-white">{unreadCount}</span>
+              )}
             </a>
           ))}
         </nav>

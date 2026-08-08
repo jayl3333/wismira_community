@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ArrowUpDown, Search, X } from "lucide-react";
+import { ArrowUpDown, Search, X, GitCompare } from "lucide-react";
 import type { Dataset } from "../types/dataset";
 import { useDatasetStore } from "../data/DatasetStore";
 import { TAG_POOL } from "../data/tagPool";
@@ -24,6 +24,15 @@ export default function DatasetsPage({ onSelect }: Props) {
   const [selectedScenarios, setSelectedScenarios] = useState<Set<string>>(new Set());
   const [sortBy, setSortBy] = useState<SortKey>("pvCount");
   const [showFilters, setShowFilters] = useState(false);
+  const [compareIds, setCompareIds] = useState<Set<string>>(new Set());
+
+  const toggleCompare = (id: string) => {
+    setCompareIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id); else if (next.size < 3) next.add(id);
+      return next;
+    });
+  };
 
   const modalityOptions = TAG_POOL.find((c) => c.key === "modality")?.tags ?? [];
   const hardwareOptions = TAG_POOL.find((c) => c.key === "hardware")?.tags ?? [];
@@ -204,8 +213,13 @@ export default function DatasetsPage({ onSelect }: Props) {
                 onClick={() => onSelect(ds)}
                 className="group relative flex flex-col rounded-card border border-gray-100 dark:border-gray-700 bg-white dark:bg-gray-800 p-5 text-left shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lift cursor-pointer"
               >
-                {/* Favorite button */}
-                <div className="absolute top-3 right-3 z-10">
+                {/* Action buttons */}
+                <div className="absolute top-3 right-3 z-10 flex items-center gap-1">
+                  <button onClick={(e) => { e.stopPropagation(); toggleCompare(ds.id); }}
+                    className={"flex h-7 w-7 items-center justify-center rounded-full transition-all " + (compareIds.has(ds.id) ? "bg-blue-500 text-white" : "bg-white/80 text-gray-400 hover:bg-blue-50")}
+                    title="加入对比">
+                    <GitCompare size={13} />
+                  </button>
                   <FavoriteButton entityType="dataset" entityId={ds.id} />
                 </div>
 
@@ -240,6 +254,25 @@ export default function DatasetsPage({ onSelect }: Props) {
             <div className="text-2xl">📊</div>
             <p className="mt-3 text-[14px] font-medium text-gray-900 dark:text-gray-100">无匹配数据集</p>
             <p className="mt-1 text-[13px] text-gray-500 dark:text-gray-400">尝试调整筛选条件或搜索关键词。</p>
+          </div>
+        )}
+
+        {/* Compare bar */}
+        {compareIds.size >= 2 && (
+          <div className="mt-6 rounded-xl border border-blue-200 dark:border-blue-700 bg-blue-50 dark:bg-blue-900/20 p-4 flex items-center justify-between">
+            <div className="flex items-center gap-2 text-[13px] text-blue-700 dark:text-blue-300">
+              <GitCompare size={16} />
+              已选择 {compareIds.size} 个数据集进行对比（最多3个）
+            </div>
+            <div className="flex items-center gap-2">
+              <button onClick={() => setCompareIds(new Set())} className="text-[12px] text-gray-500 hover:text-gray-700">清除</button>
+              <button onClick={() => {
+                const ids = Array.from(compareIds).join(",");
+                window.location.hash = "#/datasets/compare?ids=" + ids;
+              }} className="rounded-lg bg-blue-500 px-4 py-2 text-[12px] font-medium text-white hover:bg-blue-600 transition-colors">
+                开始对比 →
+              </button>
+            </div>
           </div>
         )}
       </div>

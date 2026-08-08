@@ -11,6 +11,7 @@ import SupplierListPage from "./pages/SupplierList";
 import SupplierDetailPage from "./pages/SupplierDetail";
 import DatasetsPage from "./pages/DatasetsPage";
 import DatasetDetail from "./pages/DatasetDetail";
+import DatasetCompare from "./pages/DatasetCompare";
 import ResourcesPage from "./pages/ResourcesPage";
 import KnowledgePage from "./pages/KnowledgePage";
 import KnowledgeDetail from "./pages/KnowledgeDetail";
@@ -32,6 +33,8 @@ import AdminSupplierMePage from "./pages/admin/AdminSupplierMe";
 import AdminDatasetMyPage from "./pages/admin/AdminDatasetMy";
 import AdminKnowledgePage from "./pages/admin/AdminKnowledge";
 import AdminMessagesPage from "./pages/admin/AdminMessages";
+import AdminTagsPage from "./pages/admin/AdminTags";
+import AdminLinksPage from "./pages/admin/AdminLinks";
 import type { Company } from "./types/company";
 import type { Supplier } from "./types/supplier";
 import type { Dataset } from "./types/dataset";
@@ -51,8 +54,8 @@ function parseRoute(): RouteState {
 
   if (parts.length === 0 || parts[0] === "home") return { view: "home", params: {} };
   if (parts[0] === "companies") return { view: "companies", params: {} };
-  if (parts[0] === "suppliers") return { view: "suppliers", params: {} };
-  if (parts[0] === "datasets") return { view: "datasets", params: {} };
+  if (parts[0] === "suppliers" && !parts[1]) return { view: "suppliers", params: {} };
+  if (parts[0] === "datasets" && !parts[1]) return { view: "datasets", params: {} };
   if (parts[0] === "resources") return { view: "resources", params: {} };
   if (parts[0] === "knowledge" && !parts[1]) return { view: "knowledge", params: {} };
   if (parts[0] === "about") return { view: "about", params: {} };
@@ -64,6 +67,10 @@ function parseRoute(): RouteState {
 
   if (parts[0] === "company" && parts[1]) return { view: "company-detail", params: { id: parts[1] } };
   if (parts[0] === "supplier" && parts[1]) return { view: "supplier-detail", params: { id: parts[1] } };
+  if (parts[0] === "datasets" && parts[1] === "compare") {
+    const ids = raw.split("?")[1]?.replace("ids=", "") ?? "";
+    return { view: "dataset-compare", params: { ids } };
+  }
   if (parts[0] === "dataset" && parts[1]) return { view: "dataset-detail", params: { id: parts[1] } };
   if (parts[0] === "knowledge" && parts[1]) return { view: "knowledge-detail", params: { id: parts[1] } };
 
@@ -84,6 +91,8 @@ function parseRoute(): RouteState {
       "dataset-my": "admin-dataset-my",
       knowledge: "admin-knowledge",
       message: "admin-message",
+      tags: "admin-tags",
+      links: "admin-links",
     };
     return { view: adminMap[child] ?? "admin-dashboard", params: {} };
   }
@@ -149,6 +158,7 @@ export default function App() {
       {route.view === "supplier-detail" && <SupplierDetailPage supplierId={route.params.id} onBack={() => navigate("/suppliers")} />}
       {route.view === "datasets" && <DatasetsPage onSelect={goToDataset} />}
       {route.view === "dataset-detail" && <DatasetDetail datasetId={route.params.id} onBack={() => navigate("/datasets")} />}
+      {route.view === "dataset-compare" && <DatasetCompare ids={route.params.ids} onBack={() => navigate("/datasets")} />}
       {route.view === "resources" && <ResourcesPage onOpen={(c: Company) => goToCompany(c)} />}
       {route.view === "knowledge" && <KnowledgePage onSelect={goToArticle} />}
       {route.view === "knowledge-detail" && <KnowledgeDetail articleId={route.params.id} onBack={() => navigate("/knowledge")} />}
@@ -174,6 +184,8 @@ export default function App() {
       {route.view === "admin-dataset-my" && <AdminDatasetMyPage />}
       {route.view === "admin-knowledge" && <AdminKnowledgePage />}
       {route.view === "admin-message" && <AdminMessagesPage />}
+      {route.view === "admin-tags" && <AdminTagsPage />}
+      {route.view === "admin-links" && <AdminLinksPage />}
 
       {!isAdmin && <Footer />}
 

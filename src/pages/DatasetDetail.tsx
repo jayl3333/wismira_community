@@ -1,8 +1,9 @@
 import { useState } from "react";
-import { ArrowLeft, Copy, Check, Download, ExternalLink } from "lucide-react";
+import { ArrowLeft, Copy, Check, Download, ExternalLink, FileText, History } from "lucide-react";
 import type { Dataset } from "../types/dataset";
 import { useDatasetStore } from "../data/DatasetStore";
 import { useSupplierStore } from "../data/SupplierStore";
+import { MOCK_ARTICLES } from "../data/mockKnowledge";
 import MediaCarousel from "../components/MediaCarousel";
 
 type Props = { datasetId: string; onBack: () => void };
@@ -59,6 +60,7 @@ export default function DatasetDetail({ datasetId, onBack }: Props) {
   const supplier = suppliers.find(function (s) { return s.id === ds.supplierId; });
   const supplierHref = "#/supplier/" + ds.supplierId;
   const isCommercial = ds.license === "commercial";
+  const relatedArticles = MOCK_ARTICLES.filter(function (a) { return ds.relatedArticleIds.includes(a.id); });
 
   function handleCopyBibtex() {
     navigator.clipboard.writeText(ds!.bibtex).then(function () {
@@ -228,6 +230,53 @@ export default function DatasetDetail({ datasetId, onBack }: Props) {
               {ds.bibtex}
             </pre>
           </div>
+
+          {/* Version history */}
+          {ds.versions.length > 0 && (
+            <div className="mt-8">
+              <h3 className="text-[13px] font-semibold text-gray-900 dark:text-gray-100 mb-3 flex items-center gap-2">
+                <History size={14} /> {'版本历史'}
+              </h3>
+              <div className="space-y-2">
+                {ds.versions.map(function (v) {
+                  return (
+                    <div key={v.version} className="flex items-start gap-3 rounded-lg border border-gray-100 dark:border-gray-700 p-3 text-[12px]">
+                      <span className="shrink-0 rounded bg-blue-50 dark:bg-blue-900/30 px-2 py-0.5 text-[11px] font-medium text-blue-600 dark:text-blue-400">v{v.version}</span>
+                      <div className="flex-1 min-w-0">
+                        <span className="text-gray-700 dark:text-gray-300">{v.changes}</span>
+                        <span className="ml-2 text-gray-400">{v.date} · {(v.sampleCount / 10000).toFixed(1)}万样本</span>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {/* Related articles */}
+          {relatedArticles.length > 0 && (
+            <div className="mt-8">
+              <h3 className="text-[13px] font-semibold text-gray-900 dark:text-gray-100 mb-3 flex items-center gap-2">
+                <FileText size={14} /> {'关联知识文章'}
+              </h3>
+              <div className="space-y-2">
+                {relatedArticles.map(function (a) {
+                  return (
+                    <a key={a.id} href={"#/knowledge/" + a.id} className="flex items-center gap-3 rounded-lg border border-gray-100 dark:border-gray-700 p-3 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
+                      <div className="h-12 w-16 shrink-0 overflow-hidden rounded bg-gray-100 dark:bg-gray-700">
+                        <img src={a.coverUrl} alt={a.title} className="h-full w-full object-cover" />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="text-[13px] font-medium text-gray-900 dark:text-gray-100 truncate">{a.title}</div>
+                        <div className="text-[11px] text-gray-500">{a.authorName} · {a.publishedAt}</div>
+                      </div>
+                      <span className="text-[11px] text-blue-500 shrink-0">{'阅读 →'}</span>
+                    </a>
+                  );
+                })}
+              </div>
+            </div>
+          )}
 
           {/* Privacy & License notice */}
           <div className="mt-8 rounded-card border border-gray-100 dark:border-gray-700 bg-cream dark:bg-gray-900 p-5">
