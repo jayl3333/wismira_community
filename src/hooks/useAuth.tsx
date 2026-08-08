@@ -51,6 +51,7 @@ export const ADMIN_ROUTE_PERMISSIONS: RoutePermission[] = [
   { path: "message", allowRoles: [UserRole.ADMIN, UserRole.SUPPLIER_APPROVED] },
   { path: "tags", allowRoles: [UserRole.ADMIN] },
   { path: "links", allowRoles: [UserRole.ADMIN] },
+  { path: "reports", allowRoles: [UserRole.ADMIN] },
 ];
 
 // ⚠️ Token 过期模拟：登录后 2 小时自动登出（后端需用真实 JWT expiry）

@@ -2,13 +2,13 @@ import { useState } from "react";
 import {
   LayoutDashboard, Building2, Truck, Database, Image, Users,
   ChevronLeft, LogOut, Menu, ShieldCheck, FileEdit, ListFilter,
-  Mail, BookOpen, Tag, Link2,
+  Mail, BookOpen, Tag, Link2, Flag,
   type LucideIcon,
 } from "lucide-react";
 import Logo from "../Logo";
 import { useAuth } from "../../hooks/useAuth";
 import { UserRole, ROLE_LABELS } from "../../types/admin";
-import { MOCK_MESSAGES } from "../../data/mockMessages";
+import { useMessageStore } from "../../data/MessageStore";
 
 type MenuItem = { key: string; label: string; icon: LucideIcon; href: string; roles: UserRole[]; badge?: boolean };
 
@@ -19,6 +19,7 @@ const ALL_MENUS: MenuItem[] = [
   { key: "audit", label: "审核中心", icon: ShieldCheck, href: "#/admin/audit", roles: [UserRole.ADMIN] },
   { key: "tags", label: "标签管理", icon: Tag, href: "#/admin/tags", roles: [UserRole.ADMIN] },
   { key: "links", label: "链接管理", icon: Link2, href: "#/admin/links", roles: [UserRole.ADMIN] },
+  { key: "reports", label: "举报工单", icon: Flag, href: "#/admin/reports", roles: [UserRole.ADMIN] },
   { key: "company", label: "企业管理", icon: Building2, href: "#/admin/company", roles: [UserRole.ADMIN] },
   { key: "supplier-manage", label: "供应商管理", icon: Truck, href: "#/admin/supplier-manage", roles: [UserRole.ADMIN] },
   { key: "dataset-manage", label: "数据集管理", icon: Database, href: "#/admin/dataset-manage", roles: [UserRole.ADMIN] },
@@ -37,7 +38,8 @@ type Props = { active: string; children: React.ReactNode };
 export default function AdminLayout({ active, children }: Props) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const { user, role, logout, mySupplierId } = useAuth();
-  const unreadCount = MOCK_MESSAGES.filter((m) => !m.read).length;
+  const { unreadCount } = useMessageStore();
+  const badge = unreadCount(role === "admin" ? undefined : (mySupplierId ?? undefined));
 
   // 过滤当前角色可看到的菜单
   const visibleMenus = ALL_MENUS.filter((m) => m.roles.includes(role));
@@ -73,8 +75,8 @@ export default function AdminLayout({ active, children }: Props) {
                   : "text-gray-600 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-800"
               )}>
               <item.icon size={18} /> {item.label}
-              {item.badge && unreadCount > 0 && (
-                <span className="ml-auto flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1.5 text-[10px] font-bold text-white">{unreadCount}</span>
+              {item.badge && badge > 0 && (
+                <span className="ml-auto flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1.5 text-[10px] font-bold text-white">{badge}</span>
               )}
             </a>
           ))}

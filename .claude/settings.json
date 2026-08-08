@@ -12,7 +12,14 @@
       "Bash(git commit -m 'feat: wismira具身数据社区 v2.0 完整业务闭环 *)",
       "PowerShell(Start-Process \"http://localhost:5175/prosthetics-hero/\")",
       "PowerShell(Start-Process \"http://localhost:5175/prosthetics-hero/#/knowledge\")",
-      "PowerShell(Start-Process \"http://localhost:5175/prosthetics-hero/#/datasets\")"
+      "PowerShell(Start-Process \"http://localhost:5175/prosthetics-hero/#/datasets\")",
+      "Bash(git commit -m 'feat: 深度迭代 — 文章Markdown渲染+双向关联+对比+入驻CTA+链接管理+标签后台+Token过期 *)",
+      "PowerShell(Start-Process \"http://localhost:5175/prosthetics-hero/#/profile\")",
+      "PowerShell(Start-Process \"http://localhost:5175/prosthetics-hero/#/qa\")",
+      "PowerShell(Start-Process \"http://localhost:5176/prosthetics-hero/\")",
+      "PowerShell(Start-Process \"http://localhost:5176/prosthetics-hero/#/qa\")",
+      "PowerShell(Start-Process \"http://localhost:5176/prosthetics-hero/#/supplier/sup-001\")",
+      "PowerShell(Start-Process \"http://localhost:5176/prosthetics-hero/#/supplier/sup-002\")"
     ]
   }
 }

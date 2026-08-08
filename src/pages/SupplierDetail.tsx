@@ -1,11 +1,12 @@
 import { useState } from "react";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Share2 } from "lucide-react";
 import type { Supplier } from "../types/supplier";
 import { useSupplierStore } from "../data/SupplierStore";
 import { useDatasetStore } from "../data/DatasetStore";
 import MediaCarousel from "../components/MediaCarousel";
 import InquiryModal from "../components/InquiryModal";
 import ReportButton from "../components/ReportButton";
+import ShareModal from "../components/ShareModal";
 import { MOCK_ARTICLES } from "../data/mockKnowledge";
 
 type Props = { supplierId: string; onBack: () => void };
@@ -19,6 +20,7 @@ export default function SupplierDetailPage({ supplierId, onBack }: Props) {
   const [activeTab, setActiveTab] = useState<TabKey>("intro");
   const [imageGroup, setImageGroup] = useState<ImageGroup>("site");
   const [inquiryOpen, setInquiryOpen] = useState(false);
+  const [shareOpen, setShareOpen] = useState(false);
 
   if (!supplier || supplier.auditStatus !== "approved") {
     return (
@@ -93,6 +95,11 @@ export default function SupplierDetailPage({ supplierId, onBack }: Props) {
               <button onClick={() => setInquiryOpen(true)} className="inline-flex items-center gap-2 rounded-full bg-blue-500 px-6 py-2.5 text-[13px] font-medium text-white hover:bg-blue-600 transition-colors">
                 💬 咨询供应商
               </button>
+              {supplier.canShare !== false && (
+                <button onClick={() => setShareOpen(true)} className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-medium bg-teal-50 text-teal-600 dark:bg-teal-900/30 dark:text-teal-400 hover:bg-teal-100 dark:hover:bg-teal-900/50 transition-colors">
+                  <Share2 size={13} /> 分享名片
+                </button>
+              )}
               <ReportButton entityType="supplier" entityId={supplier.id} />
             </div>
           </div>
@@ -187,6 +194,7 @@ export default function SupplierDetailPage({ supplierId, onBack }: Props) {
       </section>
 
       <InquiryModal open={inquiryOpen} onClose={() => setInquiryOpen(false)} supplierId={supplier.id} supplierName={supplier.name} />
+      <ShareModal open={shareOpen} onClose={() => setShareOpen(false)} supplier={supplier} />
     </div>
   );
 }

@@ -11,6 +11,7 @@ const NAV_LINKS = [
   { key: "suppliers", label: "供应商", href: "#/suppliers" },
   { key: "datasets", label: "数据集", href: "#/datasets" },
   { key: "knowledge", label: "知识库", href: "#/knowledge" },
+  { key: "qa", label: "问答", href: "#/qa" },
   { key: "about", label: "关于", href: "#/about" },
 ];
 
@@ -165,8 +166,8 @@ export default function Navbar({ active, onOpenLogin }: Props) {
               </select>
             </div>
             <div className="mt-3 flex flex-wrap gap-1.5">
-              <span className="text-[11px] text-gray-400 dark:text-gray-500">快速搜索：</span>
-              {["抓取", "导航", "仿真", "触觉", "灵巧手"].map((kw) => (
+              <span className="text-[11px] text-gray-400 dark:text-gray-500">🔥 热门搜索：</span>
+              {["抓取数据集", "仿真数据", "触觉传感器", "灵巧手操作", "Sim2Real", "EmbodiedBench"].map((kw) => (
                 <button key={kw} type="button" onClick={() => { setSearchQuery(kw); }}
                   className="rounded-full bg-gray-100 dark:bg-gray-700 px-2.5 py-0.5 text-[11px] text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600">{kw}</button>
               ))}

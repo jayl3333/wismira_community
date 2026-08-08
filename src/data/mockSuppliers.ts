@@ -47,6 +47,7 @@ export const MOCK_SUPPLIERS: Supplier[] = [
       "• 为某头部人形机器人公司提供 10 万组双臂操作采集与标注，支撑其端到端 VLA 模型训练。\n• 与某高校合作构建大规模家居场景 RGB-D 导航数据集，覆盖 100+ 真实家庭环境。\n• 为某物流机器人企业提供仓储场景仿真数据生成服务，合成 50 万组抓取样本。",
     pvCount: 12800,
     inquiryCount: 56,
+    shareCount: 128, canShare: true, tagline: "专业具身数据采集 · 全链条服务闭环",
   },
   {
     id: "sup-002",
@@ -79,6 +80,7 @@ export const MOCK_SUPPLIERS: Supplier[] = [
       "• 与 5 所高校联合开展「通用抓取基准」项目，产出多机器人平台标准化抓取数据集。\n• 为 3 家初创企业提供实验场地与设备租赁，降低早期研发成本。\n• 举办 2 期「具身数据采集实训营」，培训 60+ 学员掌握标准化数据采集流程。",
     pvCount: 9100,
     inquiryCount: 32,
+    shareCount: 85, canShare: true, tagline: "高校联合实验室 · 开放共享平台",
   },
   {
     id: "sup-003",
@@ -112,6 +114,7 @@ export const MOCK_SUPPLIERS: Supplier[] = [
       "• 为某物流机器人公司生成 500 万组仓储抓取仿真样本，真机迁移成功率提升 23%。\n• 与某研究所合作构建大规模灵巧操作仿真基准，涵盖 200+ 物体与 50+ 任务。\n• 为 3 家具身大模型团队提供定制化仿真数据生成服务，支撑预训练与微调阶段数据需求。",
     pvCount: 15000,
     inquiryCount: 78,
+    shareCount: 210, canShare: true, tagline: "高保真仿真生成 · 百万级数据合成",
   },
   {
     id: "sup-004",
@@ -141,6 +144,7 @@ export const MOCK_SUPPLIERS: Supplier[] = [
       "• 为 5 家具身智能企业提供累计超 200 万帧的操作数据标注服务。\n• 与某平台合作开发具身数据标注规范与培训体系，推动行业标注标准化。\n• 完成多个大规模 3D 场景语义分割标注项目，平均交付质量超过客户要求标准。",
     pvCount: 7200,
     inquiryCount: 41,
+    shareCount: 56, canShare: true, tagline: "专业标注团队 · 质检保障",
   },
   {
     id: "sup-005",
@@ -158,6 +162,7 @@ export const MOCK_SUPPLIERS: Supplier[] = [
     cases: "无。",
     pvCount: 0,
     inquiryCount: 0,
+    shareCount: 0, canShare: false, tagline: undefined,
   },
 ];
 

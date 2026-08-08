@@ -7,6 +7,7 @@ import { ToastProvider } from "./components/Toast";
 import { SupplierStoreProvider } from "./data/SupplierStore";
 import { CompanyStoreProvider } from "./data/CompanyStore";
 import { DatasetStoreProvider } from "./data/DatasetStore";
+import { MessageStoreProvider } from "./data/MessageStore";
 import "./index.css";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
@@ -16,9 +17,11 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
         <SupplierStoreProvider>
           <CompanyStoreProvider>
             <DatasetStoreProvider>
+              <MessageStoreProvider>
               <ToastProvider>
                 <App />
               </ToastProvider>
+              </MessageStoreProvider>
             </DatasetStoreProvider>
           </CompanyStoreProvider>
         </SupplierStoreProvider>

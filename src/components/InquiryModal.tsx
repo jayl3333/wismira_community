@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { X, Send } from "lucide-react";
-import type { InquiryFormData } from "../types/admin";
+import { useMessageStore } from "../data/MessageStore";
 
 type Props = {
   open: boolean;
@@ -17,6 +17,7 @@ type Props = {
 export default function InquiryModal({ open, onClose, supplierId, supplierName }: Props) {
   const [form, setForm] = useState({ userName: "", userEmail: "", message: "" });
   const [submitted, setSubmitted] = useState(false);
+  const { add } = useMessageStore();
 
   if (!open) return null;
 
@@ -24,8 +25,16 @@ export default function InquiryModal({ open, onClose, supplierId, supplierName }
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const data: InquiryFormData = { supplierId, userName: form.userName, userEmail: form.userEmail, message: form.message };
-    console.log("[mock] Inquiry submitted:", data);
+    add({
+      id: "msg-" + Date.now(),
+      supplierId,
+      supplierName,
+      userName: form.userName,
+      userEmail: form.userEmail,
+      content: form.message,
+      createdAt: new Date().toLocaleString("zh-CN", { year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }),
+      read: false,
+    });
     setSubmitted(true);
   };
 

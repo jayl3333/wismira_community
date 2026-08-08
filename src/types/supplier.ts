@@ -51,6 +51,12 @@ export interface Supplier {
   pvCount: number;
   /** Analytics: inquiry click count (placeholder for backend) */
   inquiryCount: number;
+  /** 名片分享次数 */
+  shareCount: number;
+  /** 是否允许分享名片（管理员可禁用） */
+  canShare: boolean;
+  /** 供应商自定义亮点标语 */
+  tagline?: string;
 }
 
 /** Parameters for creating a supplier (admin CRUD). */

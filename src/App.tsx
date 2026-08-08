@@ -35,10 +35,15 @@ import AdminKnowledgePage from "./pages/admin/AdminKnowledge";
 import AdminMessagesPage from "./pages/admin/AdminMessages";
 import AdminTagsPage from "./pages/admin/AdminTags";
 import AdminLinksPage from "./pages/admin/AdminLinks";
+import AdminReportsPage from "./pages/admin/AdminReports";
+import QaListPage from "./pages/QaListPage";
+import QaDetailPage from "./pages/QaDetailPage";
+import QaAskPage from "./pages/QaAskPage";
 import type { Company } from "./types/company";
 import type { Supplier } from "./types/supplier";
 import type { Dataset } from "./types/dataset";
 import type { KnowledgeArticle } from "./types/knowledge";
+import type { QAQuestion } from "./types/qa";
 
 // ═══════════════ Route parser ═══════════════
 
@@ -64,6 +69,8 @@ function parseRoute(): RouteState {
   if (parts[0] === "login") return { view: "login", params: {} };
   if (parts[0] === "register") return { view: "register", params: {} };
   if (parts[0] === "403") return { view: "forbidden", params: {} };
+  if (parts[0] === "qa" && !parts[1]) return { view: "qa", params: {} };
+  if (parts[0] === "qa" && parts[1] === "ask") return { view: "qa-ask", params: {} };
 
   if (parts[0] === "company" && parts[1]) return { view: "company-detail", params: { id: parts[1] } };
   if (parts[0] === "supplier" && parts[1]) return { view: "supplier-detail", params: { id: parts[1] } };
@@ -73,6 +80,7 @@ function parseRoute(): RouteState {
   }
   if (parts[0] === "dataset" && parts[1]) return { view: "dataset-detail", params: { id: parts[1] } };
   if (parts[0] === "knowledge" && parts[1]) return { view: "knowledge-detail", params: { id: parts[1] } };
+  if (parts[0] === "qa" && parts[1] && parts[1] !== "ask") return { view: "qa-detail", params: { id: parts[1] } };
 
   // Admin routes
   if (parts[0] === "admin") {
@@ -93,6 +101,7 @@ function parseRoute(): RouteState {
       message: "admin-message",
       tags: "admin-tags",
       links: "admin-links",
+      reports: "admin-reports",
     };
     return { view: adminMap[child] ?? "admin-dashboard", params: {} };
   }
@@ -135,6 +144,7 @@ export default function App() {
   const goToSupplier = (s: Supplier) => navigate("/supplier/" + s.id);
   const goToDataset = (d: Dataset) => navigate("/dataset/" + d.id);
   const goToArticle = (a: KnowledgeArticle) => navigate("/knowledge/" + a.id);
+  const goToQuestion = (q: QAQuestion) => navigate("/qa/" + q.id);
 
   const activeNav = (
     route.view === "company-detail" ? "companies" :
@@ -168,6 +178,9 @@ export default function App() {
       {route.view === "login" && <LoginPage onLoginSuccess={() => {}} redirectAfter={isLoggedIn ? (role === "admin" ? "#/admin/dashboard" : "#/") : undefined} />}
       {route.view === "register" && <RegisterPage />}
       {route.view === "forbidden" && <ForbiddenPage reason={guardReason} />}
+      {route.view === "qa" && <QaListPage onSelect={goToQuestion} />}
+      {route.view === "qa-detail" && <QaDetailPage questionId={route.params.id} onBack={() => navigate("/qa")} />}
+      {route.view === "qa-ask" && <QaAskPage />}
 
       {/* ─── Admin login (reuses LoginPage) ─── */}
       {route.view === "admin-login" && <LoginPage onLoginSuccess={() => {}} redirectAfter="#/admin/dashboard" />}
@@ -186,6 +199,7 @@ export default function App() {
       {route.view === "admin-message" && <AdminMessagesPage />}
       {route.view === "admin-tags" && <AdminTagsPage />}
       {route.view === "admin-links" && <AdminLinksPage />}
+      {route.view === "admin-reports" && <AdminReportsPage />}
 
       {!isAdmin && <Footer />}
 

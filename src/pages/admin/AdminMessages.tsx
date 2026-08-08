@@ -3,7 +3,7 @@ import { Mail, MailOpen, Eye } from "lucide-react";
 import AdminLayout from "../../components/admin/AdminLayout";
 import { useToast } from "../../components/Toast";
 import { useAuth } from "../../hooks/useAuth";
-import { MOCK_MESSAGES } from "../../data/mockMessages";
+import { useMessageStore } from "../../data/MessageStore";
 import type { InquiryMessage } from "../../types/knowledge";
 
 /**
@@ -15,7 +15,7 @@ import type { InquiryMessage } from "../../types/knowledge";
 export default function AdminMessagesPage() {
   const { mySupplierId, role } = useAuth();
   const isAdmin = role === "admin";
-  const [messages, setMessages] = useState<InquiryMessage[]>([...MOCK_MESSAGES]);
+  const { messages, markRead, markAllRead } = useMessageStore();
   const [selected, setSelected] = useState<InquiryMessage | null>(null);
   const { toast } = useToast();
 
@@ -26,12 +26,8 @@ export default function AdminMessagesPage() {
 
   const unreadCount = filtered.filter((m) => !m.read).length;
 
-  const markRead = (id: string) => {
-    setMessages((p) => p.map((m) => (m.id === id ? { ...m, read: true } : m)));
-  };
-
-  const markAllRead = () => {
-    setMessages((p) => p.map((m) => (filtered.some((f) => f.id === m.id) ? { ...m, read: true } : m)));
+  const handleMarkAllRead = () => {
+    markAllRead(isAdmin ? undefined : (mySupplierId ?? undefined));
     toast("已全部标记为已读");
   };
 
@@ -45,7 +41,7 @@ export default function AdminMessagesPage() {
           </p>
         </div>
         {unreadCount > 0 && (
-          <button onClick={markAllRead} className="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 dark:border-gray-600 px-3.5 py-2 text-[12px] font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700">
+          <button onClick={handleMarkAllRead} className="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 dark:border-gray-600 px-3.5 py-2 text-[12px] font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700">
             <MailOpen size={14} /> 全部已读
           </button>
         )}
