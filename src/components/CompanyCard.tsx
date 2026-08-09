@@ -1,4 +1,3 @@
-import FavoriteButton from "./FavoriteButton";
 import type { Company } from "../types/company";
 
 type Props = {
@@ -6,79 +5,89 @@ type Props = {
   onClick: (company: Company) => void;
 };
 
+const LOGO_COLORS: Record<string, string> = {
+  agibot: "#3b82f6", // blue
+  unitree: "#10b981", // emerald
+  fourier: "#a855f7", // purple
+  starsea: "#06b6d4", // cyan
+  galbot: "#14b8a6", // teal
+  qianxun: "#ef4444", // red
+};
+
+const FALLBACK_PALETTE = [
+  "#3b82f6",
+  "#10b981",
+  "#a855f7",
+  "#06b6d4",
+  "#f59e0b",
+  "#ef4444",
+  "#8b5cf6",
+];
+
+function logoColor(company: Company): string {
+  if (company.id && LOGO_COLORS[company.id]) return LOGO_COLORS[company.id];
+  const index =
+    company.name.split("").reduce((acc, ch) => acc + ch.charCodeAt(0), 0) %
+    FALLBACK_PALETTE.length;
+  return FALLBACK_PALETTE[index];
+}
+
+function formatYear(founded?: string): string {
+  if (!founded) return "";
+  const match = founded.match(/\d{4}/);
+  return match ? match[0] : "";
+}
+
 /**
- * CompanyCard — responsive grid card for the companies list page.
+ * CompanyCard — Frosted Glass style matching the reference design.
  *
  * Features:
- * - Logo + name + truncated description
- * - Tag chips (max 4 + overflow count)
- * - Statistics (datasets, projects)
- * - Favorite heart button (top-right)
- * - Hover: lift + shadow + cover zoom
+ * - Translucent glass card with deep blue border + blur
+ * - Colored rounded-square avatar with first Chinese character
+ * - Chinese name + year + English alias + short description
+ * - Hover lift + shadow
  */
 export default function CompanyCard({ company, onClick }: Props) {
+  const parts = company.name.split(" ");
+  const chineseName = parts[0] || company.name;
+  const englishName = company.englishName || parts.slice(1).join(" ") || "";
+  const year = formatYear(company.founded);
+  const color = logoColor(company);
+  const initial = chineseName.charAt(0);
+
   return (
     <div
       onClick={() => onClick(company)}
-      className="group relative flex flex-col rounded-card border border-gray-100 dark:border-gray-700 bg-white dark:bg-gray-800 p-5 text-left shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lift cursor-pointer w-full"
+      className="group cursor-pointer rounded-2xl border border-blue-700 bg-white/40 p-4 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:bg-white/60 hover:shadow-lg dark:border-blue-500/40 dark:bg-gray-900/40 dark:hover:bg-gray-900/60"
     >
-      {/* Favorite button — top right */}
-      <div className="absolute top-3 right-3 z-10">
-        <FavoriteButton entityType="company" entityId={company.id} />
-      </div>
-
-      {/* Logo + name row */}
-      <div className="mb-3 flex items-center gap-3 pr-8">
-        <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-card bg-gray-100 dark:bg-gray-700">
-          <img
-            src={company.logo}
-            alt={company.name + " logo"}
-            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-110"
-            onError={(e) => {
-              const target = e.currentTarget;
-              target.style.display = "none";
-              const parent = target.parentElement;
-              if (parent) {
-                parent.innerHTML = '<span class="text-lg font-semibold text-gray-500">' + company.name.charAt(0) + '</span>';
-              }
-            }}
-          />
+      <div className="flex items-start gap-3">
+        <div
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-[18px] font-bold text-white shadow-sm"
+          style={{ backgroundColor: color }}
+        >
+          {initial}
         </div>
         <div className="min-w-0 flex-1">
-          <div className="truncate text-[14px] font-semibold text-gray-900 dark:text-gray-100">
-            {company.name}
+          <div className="flex items-baseline gap-2">
+            <h3 className="truncate text-[14px] font-semibold text-gray-900 dark:text-gray-100">
+              {chineseName}
+            </h3>
+            {year && (
+              <span className="whitespace-nowrap text-[11px] text-gray-400 dark:text-gray-500">
+                {year}
+              </span>
+            )}
           </div>
-          <div className="mt-0.5 line-clamp-2 text-[12px] text-gray-500 dark:text-gray-400">
+          {englishName && (
+            <p className="text-[11px] text-gray-400 dark:text-gray-500">
+              {englishName}
+            </p>
+          )}
+          <div className="my-1.5 h-px w-full bg-amber-300 dark:bg-amber-500/30" />
+          <p className="line-clamp-2 text-[12px] leading-relaxed text-gray-600 dark:text-gray-300">
             {company.shortDesc}
-          </div>
+          </p>
         </div>
-      </div>
-
-      {/* Tags */}
-      <div className="mb-3 flex flex-wrap gap-1.5">
-        {company.tags.slice(0, 4).map((tag) => (
-          <span key={tag} className="rounded-full bg-blue-50 dark:bg-blue-900/30 px-2 py-0.5 text-[11px] font-medium text-blue-600 dark:text-blue-400">
-            {tag}
-          </span>
-        ))}
-        {company.tags.length > 4 && (
-          <span className="text-[11px] text-gray-400 dark:text-gray-500 self-center">
-            +{company.tags.length - 4}
-          </span>
-        )}
-      </div>
-
-      {/* Statistics */}
-      <div className="mt-auto flex items-center gap-4 border-t border-gray-100 dark:border-gray-700 pt-3 text-[12px] text-gray-500 dark:text-gray-400">
-        <span>
-          <strong className="font-semibold text-gray-900 dark:text-gray-100">{company.datasetCount}</strong> 数据集
-        </span>
-        <span>
-          <strong className="font-semibold text-gray-900 dark:text-gray-100">{company.projectCount}</strong> 合作项目
-        </span>
-        <span className="ml-auto inline-block text-blue-500 dark:text-blue-400 transition-transform duration-200 group-hover:translate-x-1 text-[12px]">
-          详情 →
-        </span>
       </div>
     </div>
   );

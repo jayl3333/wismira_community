@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Eye, Check, X } from "lucide-react";
+import { AlertTriangle, Check, Eye, X } from "lucide-react";
 import AdminLayout from "../../components/admin/AdminLayout";
 import { useToast } from "../../components/Toast";
 
@@ -33,7 +33,7 @@ export default function AdminReportsPage() {
       <div className="flex items-center justify-between mb-5">
         <div>
           <h2 className="text-[16px] font-semibold text-gray-900 dark:text-gray-100">举报工单中心</h2>
-          <p className="text-[12px] text-gray-500 mt-0.5">{pendingCount} 条待处理 · ⚠️ 后端需落地：举报CRUD + 通知 + 审核流程</p>
+          <p className="text-[12px] text-gray-500 mt-0.5">{pendingCount} 条待处理 · <AlertTriangle size={11} className="mr-1 inline align-[-1px]" />后端需落地：举报CRUD + 通知 + 审核流程</p>
         </div>
       </div>
 
@@ -75,7 +75,7 @@ export default function AdminReportsPage() {
                   <button onClick={() => dismiss(selected.id)} className="inline-flex items-center gap-1.5 rounded-lg bg-red-500 px-4 py-2 text-[12px] font-medium text-white hover:bg-red-600"><X size={14} /> 驳回</button>
                 </div>
               )}
-              <p className="mt-4 text-[11px] text-gray-400">⚠️ 后端需落地：处理结果通知举报人 + 关联实体下架/警告</p>
+              <p className="mt-4 text-[11px] text-gray-400"><AlertTriangle size={11} className="mr-1 inline align-[-1px]" />后端需落地：处理结果通知举报人 + 关联实体下架/警告</p>
             </div>
           ) : (
             <div className="flex items-center justify-center h-full text-[13px] text-gray-400">← 选择工单查看详情</div>

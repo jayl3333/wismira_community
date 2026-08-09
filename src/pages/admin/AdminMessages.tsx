@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Mail, MailOpen, Eye } from "lucide-react";
+import { AlertTriangle, Eye, Mail, MailOpen } from "lucide-react";
 import AdminLayout from "../../components/admin/AdminLayout";
 import { useToast } from "../../components/Toast";
 import { useAuth } from "../../hooks/useAuth";
@@ -93,8 +93,8 @@ export default function AdminMessagesPage() {
               <div className="mt-4 flex gap-2">
                 <a href={"#/supplier/" + selected.supplierId} className="inline-flex items-center gap-1.5 text-[12px] text-blue-500 hover:underline"><Eye size={13} /> 查看供应商主页</a>
               </div>
-              {/* ⚠️ 回复功能由后端邮件系统接管，前端仅做消息展示 */}
-              <p className="mt-4 text-[11px] text-gray-400 dark:text-gray-500">⚠️ 回复功能由后端邮件系统接管，前端仅做消息展示。</p>
+              {/* 回复功能由后端邮件系统接管，前端仅做消息展示 */}
+              <p className="mt-4 text-[11px] text-gray-400 dark:text-gray-500"><AlertTriangle size={11} className="mr-1 inline align-[-1px]" />回复功能由后端邮件系统接管，前端仅做消息展示。</p>
             </div>
           ) : (
             <div className="flex items-center justify-center h-full text-[13px] text-gray-400 dark:text-gray-500">

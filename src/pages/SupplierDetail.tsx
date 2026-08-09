@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowLeft, Share2 } from "lucide-react";
+import { ArrowLeft, Eye, MessageSquare, Search, Share2 } from "lucide-react";
 import type { Supplier } from "../types/supplier";
 import { useSupplierStore } from "../data/SupplierStore";
 import { useDatasetStore } from "../data/DatasetStore";
@@ -8,6 +8,7 @@ import InquiryModal from "../components/InquiryModal";
 import ReportButton from "../components/ReportButton";
 import ShareModal from "../components/ShareModal";
 import { MOCK_ARTICLES } from "../data/mockKnowledge";
+import { cbBtn } from "../components/ui/button";
 
 type Props = { supplierId: string; onBack: () => void };
 type ImageGroup = "site" | "data";
@@ -26,9 +27,9 @@ export default function SupplierDetailPage({ supplierId, onBack }: Props) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-cream dark:bg-gray-900 pt-20">
         <div className="text-center">
-          <div className="text-4xl mb-4">🔍</div>
+          <div className="text-4xl mb-4 text-gray-300"><Search size={36} /></div>
           <p className="text-[16px] font-semibold text-gray-900 dark:text-gray-100">供应商未找到</p>
-          <button onClick={onBack} className="mt-6 inline-flex items-center gap-2 rounded-full bg-blue-500 px-5 py-2.5 text-[13px] font-medium text-white hover:bg-blue-600">
+          <button onClick={onBack} className={cbBtn("primary","sm") + " mt-6"}>
             <ArrowLeft size={16} /> 返回供应商列表
           </button>
         </div>
@@ -74,8 +75,8 @@ export default function SupplierDetailPage({ supplierId, onBack }: Props) {
               <div>
                 <h1 className="text-[1.25rem] font-semibold text-gray-900 dark:text-gray-100 sm:text-[1.5rem]">{supplier.name}</h1>
                 <div className="flex items-center gap-2 mt-1">
-                  <span className="text-[11px] text-gray-400 dark:text-gray-500">👁 {supplier.pvCount.toLocaleString()} 浏览</span>
-                  <span className="text-[11px] text-gray-400 dark:text-gray-500">💬 {supplier.inquiryCount} 咨询</span>
+                  <span className="text-[11px] text-gray-400 dark:text-gray-500"><Eye size={12} className="inline" /> {supplier.pvCount.toLocaleString()} 浏览</span>
+                  <span className="text-[11px] text-gray-400 dark:text-gray-500"><MessageSquare size={12} className="inline" /> {supplier.inquiryCount} 咨询</span>
                 </div>
               </div>
             </div>
@@ -84,7 +85,7 @@ export default function SupplierDetailPage({ supplierId, onBack }: Props) {
 
             <div className="mb-4 flex flex-wrap gap-2">
               {supplier.tags.map((tag) => (
-                <span key={tag} className="rounded-full bg-purple-50 dark:bg-purple-900/30 px-3 py-1 text-[12px] font-medium text-purple-600 dark:text-purple-400">{tag}</span>
+                <span key={tag} className="rounded-full bg-blue-50 dark:bg-blue-900/30 px-3 py-1 text-[12px] font-medium text-blue-600 dark:text-blue-400">{tag}</span>
               ))}
             </div>
 
@@ -92,11 +93,11 @@ export default function SupplierDetailPage({ supplierId, onBack }: Props) {
 
             {/* CTA buttons */}
             <div className="flex flex-wrap items-center gap-3">
-              <button onClick={() => setInquiryOpen(true)} className="inline-flex items-center gap-2 rounded-full bg-blue-500 px-6 py-2.5 text-[13px] font-medium text-white hover:bg-blue-600 transition-colors">
-                💬 咨询供应商
+              <button onClick={() => setInquiryOpen(true)} className={cbBtn("primary","sm")}>
+                <MessageSquare size={14} className="inline" /> 咨询供应商
               </button>
               {supplier.canShare !== false && (
-                <button onClick={() => setShareOpen(true)} className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-medium bg-teal-50 text-teal-600 dark:bg-teal-900/30 dark:text-teal-400 hover:bg-teal-100 dark:hover:bg-teal-900/50 transition-colors">
+                <button onClick={() => setShareOpen(true)} className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-medium bg-blue-50 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400 hover:bg-blue-100 dark:hover:bg-blue-900/50 transition-colors">
                   <Share2 size={13} /> 分享名片
                 </button>
               )}

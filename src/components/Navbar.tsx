@@ -1,9 +1,10 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Menu, X, Sun, Moon, Search, Globe, User } from "lucide-react";
 import Logo from "./Logo";
 import { useDarkMode } from "../hooks/useDarkMode";
 import { useI18n } from "../i18n";
 import { useAuth } from "../hooks/useAuth";
+import { cbBtn } from "./ui/button";
 
 const NAV_LINKS = [
   { key: "home", label: "首页", href: "#/" },
@@ -22,17 +23,10 @@ export default function Navbar({ active, onOpenLogin }: Props) {
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [searchScope, setSearchScope] = useState("all");
-  const [scrolled, setScrolled] = useState(false);
   const { theme, toggle: toggleTheme } = useDarkMode();
   const { locale, toggleLocale } = useI18n();
   const { isLoggedIn } = useAuth();
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -44,44 +38,34 @@ export default function Navbar({ active, onOpenLogin }: Props) {
     setSearchQuery("");
   };
 
-  // Navbar bg: gradient overlay at top → frosted glass after scroll
-  const navBg = scrolled
-    ? "bg-white/85 dark:bg-gray-900/85 backdrop-blur-xl shadow-sm"
-    : "bg-gradient-to-b from-black/55 via-black/30 to-transparent";
+  // Navbar bg: flat, matches homepage cream background; no frosted glass / shadow
+  const navBg = "bg-cream dark:bg-[#0A0B0D]";
 
-  // Link colors
+  // Link colors (always optimized for the light cream background)
   const linkBase = "relative text-[12px] sm:text-[13px] font-medium transition-colors duration-200 whitespace-nowrap";
-  const linkActive = "text-white";
-  const linkActiveScrolled = "text-blue-500 dark:text-blue-400";
-  const linkInactive = "text-white/85 hover:text-white";
-  const linkInactiveScrolled = "text-gray-700 hover:text-gray-900 dark:text-gray-300 dark:hover:text-gray-100";
+  const linkActive = "text-blue-500 dark:text-blue-400";
+  const linkInactive = "text-gray-700 hover:text-gray-900 dark:text-gray-300 dark:hover:text-gray-100";
 
   function linkCls(isActive: boolean) {
-    if (isActive) return linkBase + " px-3 py-2 rounded-lg " + (scrolled ? linkActiveScrolled : linkActive);
-    return linkBase + " px-3 py-2 rounded-lg " + (scrolled ? linkInactiveScrolled : linkInactive);
+    return linkBase + " px-3 py-2 rounded-lg " + (isActive ? linkActive : linkInactive);
   }
 
   // Action button color
-  const actionCls = scrolled
-    ? "text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800"
-    : "text-white/85 hover:bg-white/15";
+  const actionCls = "text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800";
 
   return (
     <>
       <nav className={"fixed top-0 left-0 right-0 z-50 transition-all duration-300 " + navBg}>
-        <div className="flex items-center justify-between px-4 pt-4 pb-2 sm:px-8 sm:pt-6 sm:pb-2">
+        <div className="flex items-center justify-between px-6 pt-4 pb-2 sm:px-12 sm:pt-6 sm:pb-2 md:px-20 lg:px-28">
           {/* Left: LOGO + name */}
           <a
             href="#/"
             className="flex items-center gap-2.5 transition-opacity hover:opacity-80"
-            aria-label="wismira 具身数据社区 - 返回首页"
+            aria-label="Wismira - 返回首页"
           >
-            <Logo className="h-7 w-7 sm:h-8 sm:w-8" />
-            <span className={"hidden text-[14px] font-semibold tracking-tight sm:inline " + (scrolled ? "text-gray-900 dark:text-gray-100" : "text-white")}>
-              wismira
-            </span>
-            <span className={"hidden text-[13px] font-medium lg:inline " + (scrolled ? "text-gray-500 dark:text-gray-400" : "text-white/60")}>
-              具身数据社区
+            <Logo className="h-8 w-8" />
+            <span className="hidden text-[18px] font-semibold tracking-tight text-blue-500 dark:text-blue-400 sm:inline">
+              Wismira
             </span>
           </a>
 
@@ -94,8 +78,7 @@ export default function Navbar({ active, onOpenLogin }: Props) {
                   <span className="relative inline-block">
                     {link.label}
                     <span className={
-                      "absolute -bottom-0.5 left-0 h-[2px] transition-all duration-300 rounded-full " +
-                      (scrolled ? "bg-blue-500" : "bg-white") + " " +
+                      "absolute -bottom-0.5 left-0 h-[2px] transition-all duration-300 rounded-full bg-blue-500 " +
                       (active === link.key ? "w-full" : "w-0 group-hover:w-full")
                     } />
                   </span>
@@ -113,9 +96,9 @@ export default function Navbar({ active, onOpenLogin }: Props) {
               {/* Language toggle */}
               <button onClick={toggleLocale} className={"flex h-8 items-center gap-0.5 rounded-lg px-1.5 text-[11px] font-semibold transition-colors " + actionCls} aria-label="Switch language">
                 <Globe size={13} />
-                <span className={locale === "zh" ? (scrolled ? "text-blue-500" : "text-blue-300") : ""}>CN</span>
+                <span className={locale === "zh" ? "text-blue-500" : ""}>CN</span>
                 <span className="opacity-40">/</span>
-                <span className={locale === "en" ? (scrolled ? "text-blue-500" : "text-blue-300") : ""}>EN</span>
+                <span className={locale === "en" ? "text-blue-500" : ""}>EN</span>
               </button>
 
               {/* Dark mode toggle */}
@@ -126,11 +109,11 @@ export default function Navbar({ active, onOpenLogin }: Props) {
 
               {/* Login / User */}
               {isLoggedIn ? (
-                <a href="#/admin/dashboard" className={"flex h-8 items-center gap-1.5 rounded-lg px-2 text-[12px] font-medium transition-colors " + (scrolled ? "bg-blue-50 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400" : "bg-white/15 text-white")}>
+                <a href="#/admin/dashboard" className="flex h-8 items-center gap-1.5 rounded-lg bg-blue-50 px-2 text-[12px] font-medium text-blue-600 transition-colors dark:bg-blue-900/30 dark:text-blue-400">
                   <User size={13} /> 后台
                 </a>
               ) : (
-                <button onClick={onOpenLogin} className={"flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-[12px] font-medium transition-colors " + (scrolled ? "bg-blue-500 text-white hover:bg-blue-600" : "bg-white/15 text-white hover:bg-white/25")}>
+                <button onClick={onOpenLogin} className={cbBtn("primary","sm") + " h-8"}>
                   <User size={13} /> 登录
                 </button>
               )}
@@ -166,7 +149,7 @@ export default function Navbar({ active, onOpenLogin }: Props) {
               </select>
             </div>
             <div className="mt-3 flex flex-wrap gap-1.5">
-              <span className="text-[11px] text-gray-400 dark:text-gray-500">🔥 热门搜索：</span>
+              <span className="inline-flex items-center gap-1 text-[11px] text-gray-400 dark:text-gray-500"><Search size={11} />热门搜索：</span>
               {["抓取数据集", "仿真数据", "触觉传感器", "灵巧手操作", "Sim2Real", "EmbodiedBench"].map((kw) => (
                 <button key={kw} type="button" onClick={() => { setSearchQuery(kw); }}
                   className="rounded-full bg-gray-100 dark:bg-gray-700 px-2.5 py-0.5 text-[11px] text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600">{kw}</button>
@@ -187,8 +170,8 @@ export default function Navbar({ active, onOpenLogin }: Props) {
           ))}
           <hr className="my-2 border-gray-100 dark:border-gray-700" />
           <button onClick={() => { setMobileOpen(false); onOpenLogin(); }}
-            className="block w-full text-left rounded-lg px-4 py-2.5 text-[14px] font-medium text-gray-700 hover:bg-gray-50 dark:text-gray-300 dark:hover:bg-gray-700">
-            👤 登录 / 后台
+            className="flex w-full items-center gap-1.5 rounded-lg px-4 py-2.5 text-left text-[14px] font-medium text-gray-700 hover:bg-gray-50 dark:text-gray-300 dark:hover:bg-gray-700">
+            <User size={15} /> 登录 / 后台
           </button>
         </div>
       )}

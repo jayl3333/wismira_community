@@ -7,6 +7,7 @@ import CompanyFormModal from "../../components/admin/CompanyFormModal";
 import { useToast } from "../../components/Toast";
 import { useCompanyStore } from "../../data/CompanyStore";
 import type { Company } from "../../types/company";
+import { cbBtn } from "../../components/ui/button";
 
 export default function AdminCompanyPage() {
   const { companies, add, update, remove } = useCompanyStore();
@@ -42,7 +43,7 @@ export default function AdminCompanyPage() {
     <AdminLayout active="company">
       <DataTable columns={cols} data={filtered} keyField="id" searchValue={search} onSearchChange={setSearch}
         searchPlaceholder="搜索企业名称或标签……"
-        actions={<button onClick={() => { setEditTarget(null); setFormOpen(true); }} className="inline-flex items-center gap-1.5 rounded-lg bg-blue-500 px-3.5 py-2 text-[12px] font-medium text-white hover:bg-blue-600"><Plus size={14} /> 新增企业</button>} />
+        actions={<button onClick={() => { setEditTarget(null); setFormOpen(true); }} className={cbBtn("primary","sm")}><Plus size={14} /> 新增企业</button>} />
       <ConfirmDialog open={!!deleteTarget} title="确认删除" message={`确定要删除「${deleteTarget?.name ?? ""}」吗？`} onConfirm={handleDelete} onCancel={() => setDeleteTarget(null)} />
       <CompanyFormModal open={formOpen} onClose={() => setFormOpen(false)} onSave={handleSave} edit={editTarget} />
     </AdminLayout>

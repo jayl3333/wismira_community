@@ -1,5 +1,6 @@
 import { ArrowLeft } from "lucide-react";
 import { useDatasetStore } from "../data/DatasetStore";
+import { cbBtn } from "../components/ui/button";
 
 type Props = { ids: string; onBack: () => void };
 
@@ -14,7 +15,7 @@ export default function DatasetCompare({ ids, onBack }: Props) {
       <div className="min-h-screen flex items-center justify-center bg-cream dark:bg-gray-900 pt-20">
         <div className="text-center">
           <p className="text-[16px] font-semibold text-gray-900 dark:text-gray-100">请至少选择 2 个数据集进行对比</p>
-          <button onClick={onBack} className="mt-6 inline-flex items-center gap-2 rounded-full bg-blue-500 px-5 py-2.5 text-[13px] font-medium text-white hover:bg-blue-600"><ArrowLeft size={16} /> 返回数据集列表</button>
+          <button onClick={onBack} className={cbBtn("primary","sm") + " mt-6"}><ArrowLeft size={16} /> 返回数据集列表</button>
         </div>
       </div>
     );

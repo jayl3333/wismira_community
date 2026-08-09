@@ -1,24 +1,35 @@
 import { useState } from "react";
-import { Plus, Edit, Trash2, Save, X, ExternalLink, Link2 } from "lucide-react";
+import { AlertTriangle, BarChart3, BookOpen, Building2, Edit, ExternalLink, Info, Link2, Plus, Save, ShieldCheck, Trash2, Truck, X, type LucideIcon } from "lucide-react";
 import AdminLayout from "../../components/admin/AdminLayout";
 import { useToast } from "../../components/Toast";
 import type { QuickLink } from "../../data/mockLinks";
 import { MOCK_LINKS } from "../../data/mockLinks";
+import { cbBtn } from "../../components/ui/button";
 
 const GROUPS: Record<string, string> = {
   "home-cta": "首页快捷入口", footer: "页脚链接", hero: "Hero按钮", navbar: "导航栏",
 };
+
+const ICON_OPTIONS: { name: string; icon: LucideIcon }[] = [
+  { name: "Building2", icon: Building2 },
+  { name: "Truck", icon: Truck },
+  { name: "BarChart3", icon: BarChart3 },
+  { name: "BookOpen", icon: BookOpen },
+  { name: "Link2", icon: Link2 },
+  { name: "Info", icon: Info },
+  { name: "ShieldCheck", icon: ShieldCheck },
+];
 
 /** 链接管理器 — 文件路径: src/pages/admin/AdminLinks.tsx · Route: #/admin/links */
 
 export default function AdminLinksPage() {
   const [links, setLinks] = useState<QuickLink[]>([...MOCK_LINKS]);
   const [editing, setEditing] = useState<string | null>(null);
-  const [form, setForm] = useState<QuickLink>({ id: "", title: "", url: "", icon: "🔗", group: "footer", enabled: true, sort: 99 });
+  const [form, setForm] = useState<QuickLink>({ id: "", title: "", url: "", icon: Link2, group: "footer", enabled: true, sort: 99 });
   const { toast } = useToast();
 
   const startAdd = () => {
-    setForm({ id: "l-" + Date.now(), title: "", url: "", icon: "🔗", group: "footer", enabled: true, sort: links.length + 1 });
+    setForm({ id: "l-" + Date.now(), title: "", url: "", icon: Link2, group: "footer", enabled: true, sort: links.length + 1 });
     setEditing("__new__");
   };
 
@@ -47,9 +58,9 @@ export default function AdminLinksPage() {
         <div className="flex items-center justify-between mb-5">
           <div>
             <h2 className="text-[16px] font-semibold text-gray-900 dark:text-gray-100">快捷链接管理</h2>
-            <p className="text-[12px] text-gray-500 dark:text-gray-400 mt-0.5">配置全站快捷跳转链接，支持导航栏、首页入口、页脚等位置。⚠️ 后端需落地：链接 CRUD API</p>
+            <p className="text-[12px] text-gray-500 dark:text-gray-400 mt-0.5">配置全站快捷跳转链接，支持导航栏、首页入口、页脚等位置。<AlertTriangle size={11} className="mr-1 inline align-[-1px]" />后端需落地：链接 CRUD API</p>
           </div>
-          <button onClick={startAdd} className="inline-flex items-center gap-1.5 rounded-lg bg-blue-500 px-3.5 py-2 text-[12px] font-medium text-white hover:bg-blue-600"><Plus size={14} /> 新增链接</button>
+          <button onClick={startAdd} className={cbBtn("primary","sm")}><Plus size={14} /> 新增链接</button>
         </div>
 
         {/* Edit form */}
@@ -71,9 +82,11 @@ export default function AdminLinksPage() {
                   placeholder="#/path 或 https://..." className="w-full rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 px-3 py-2 text-[13px] outline-none focus:border-blue-500" />
               </div>
               <div>
-                <label className="mb-1 block text-[12px] font-medium">图标 Emoji</label>
-                <input value={form.icon} onChange={(e) => setForm({ ...form, icon: e.target.value })}
-                  placeholder="🔗" className="w-full rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 px-3 py-2 text-[13px] outline-none focus:border-blue-500" />
+                <label className="mb-1 block text-[12px] font-medium">图标</label>
+                <select value={ICON_OPTIONS.find((o) => o.icon === form.icon)?.name ?? ""} onChange={(e) => setForm({ ...form, icon: ICON_OPTIONS.find((o) => o.name === e.target.value)!.icon })}
+                  className="w-full rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 px-3 py-2 text-[13px] outline-none focus:border-blue-500">
+                  {ICON_OPTIONS.map((o) => <option key={o.name} value={o.name}>{o.name}</option>)}
+                </select>
               </div>
               <div>
                 <label className="mb-1 block text-[12px] font-medium">所属分组</label>
@@ -88,7 +101,7 @@ export default function AdminLinksPage() {
                 </label>
               </div>
             </div>
-            <button onClick={handleSave} className="inline-flex items-center gap-1.5 rounded-lg bg-blue-500 px-4 py-2 text-[12px] font-medium text-white hover:bg-blue-600"><Save size={13} /> 保存</button>
+            <button onClick={handleSave} className={cbBtn("primary","sm")}><Save size={13} /> 保存</button>
           </div>
         )}
 
@@ -106,7 +119,7 @@ export default function AdminLinksPage() {
             <tbody>
               {links.map((l) => (
                 <tr key={l.id} className="border-b border-gray-50 dark:border-gray-800/50 hover:bg-gray-50 dark:hover:bg-gray-800/30">
-                  <td className="px-4 py-3 text-lg">{l.icon}</td>
+                  <td className="px-4 py-3 text-lg"><l.icon size={18} /></td>
                   <td className="px-4 py-3 text-[13px] font-medium text-gray-900 dark:text-gray-100">{l.title}</td>
                   <td className="px-4 py-3 text-[12px] text-gray-500 max-w-[200px] truncate">
                     <a href={l.url} target={l.url.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" className="hover:text-blue-500 inline-flex items-center gap-1">

@@ -5,27 +5,28 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Override default blue → deep teal to kill the "AI blue" vibe.
+        // Coinbase-style vivid blue ramp (#0052FF primary) — confident fintech accent.
         blue: {
-          50: "#f0fdfa",
-          100: "#ccfbf1",
-          200: "#99f6e4",
-          300: "#5eead4",
-          400: "#2dd4bf",
-          500: "#0d9488",
-          600: "#0f766e",
-          700: "#115e59",
-          800: "#134e4a",
-          900: "#0c2a26",
+          50: "#EBF0FF",
+          100: "#C9D9FF",
+          200: "#97B4FF",
+          300: "#5C8BFF",
+          400: "#2E66FF",
+          500: "#0052FF",
+          600: "#0046DB",
+          700: "#0038AE",
+          800: "#002A82",
+          900: "#001A52",
         },
-        // Warm off-white background to replace cold #f0f0ee.
+        // Light neutral page surface (Coinbase-style cool gray) replacing warm cream.
         cream: {
-          DEFAULT: "#faf9f7",
-          pill: "#f3f1ee",
+          DEFAULT: "#F7F8F9",
+          pill: "#EEF1F5",
         },
       },
       fontFamily: {
         sans: [
+          "Inter",
           "system-ui",
           "-apple-system",
           '"PingFang SC"',
@@ -33,10 +34,20 @@ export default {
           '"Microsoft YaHei"',
           "sans-serif",
         ],
+        // Coinbase-equivalent monospace — used for every numeric display.
+        mono: [
+          "DM Mono",
+          "ui-monospace",
+          "SFMono-Regular",
+          "Menlo",
+          "Consolas",
+          "monospace",
+        ],
       },
       boxShadow: {
-        soft: "0 2px 8px -2px rgb(13 148 136 / 0.06), 0 1px 3px 0 rgb(0 0 0 / 0.04)",
-        lift: "0 8px 24px -4px rgb(13 148 136 / 0.10), 0 2px 6px -2px rgb(0 0 0 / 0.05)",
+        // Neutral, near-black shadows (Coinbase minimal-depth philosophy).
+        soft: "0 2px 8px -2px rgb(10 11 13 / 0.06), 0 1px 3px 0 rgb(0 0 0 / 0.04)",
+        lift: "0 8px 24px -4px rgb(10 11 13 / 0.10), 0 2px 6px -2px rgb(0 0 0 / 0.05)",
       },
       borderRadius: {
         card: "10px",

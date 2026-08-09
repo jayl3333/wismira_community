@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Heart, Database, MessageSquare, Clock, User, ArrowLeft, Trash2 } from "lucide-react";
+import { AlertTriangle, ArrowLeft, Building2, Clock, Database, Heart, MessageSquare, Trash2, User } from "lucide-react";
 import { useSupplierStore } from "../data/SupplierStore";
 import { useDatasetStore } from "../data/DatasetStore";
 import { MOCK_MESSAGES } from "../data/mockMessages";
@@ -77,7 +77,7 @@ export default function ProfilePage({ onBack }: Props) {
                 <div><label className="mb-1 block text-[12px] font-medium text-gray-500">邮箱</label>
                   <input defaultValue={MOCK_USER.email} className="w-full rounded-lg border border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-900 px-3 py-2.5 text-[13px] outline-none focus:border-blue-500" disabled /></div>
               </div>
-              <p className="text-[11px] text-gray-400">⚠️ 个人信息修改功能在后端用户系统落地后开放。</p>
+              <p className="text-[11px] text-gray-400"><AlertTriangle size={11} className="mr-1 inline align-[-1px]" />个人信息修改功能在后端用户系统落地后开放。</p>
             </div>
           )}
 

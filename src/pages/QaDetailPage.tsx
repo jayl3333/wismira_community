@@ -1,10 +1,11 @@
 import { useState } from "react";
-import { ArrowLeft, CheckCircle2, ThumbsUp, MessageCircle, Database, FileText, Send, Eye, EyeOff, Shield, Award, User as UserIcon, Building2 } from "lucide-react";
+import { AlertTriangle, ArrowLeft, Award, Building2, CheckCircle2, Database, Eye, EyeOff, FileText, MessageCircle, Send, Shield, Star, ThumbsUp, User as UserIcon } from "lucide-react";
 import { MOCK_QUESTIONS, MOCK_ANSWERS } from "../data/mockQa";
 import { MOCK_DATASETS } from "../data/mockDatasets";
 import { MOCK_ARTICLES } from "../data/mockKnowledge";
 import { QA_CATEGORIES, type QAQuestion, type AnswererBadge } from "../types/qa";
 import MarkdownContent from "../components/MarkdownContent";
+import { cbBtn } from "../components/ui/button";
 
 type Props = { questionId: string; onBack: () => void };
 
@@ -22,7 +23,7 @@ export default function QaDetailPage({ questionId, onBack }: Props) {
 
   if (!question) return (
     <div className="min-h-screen flex items-center justify-center bg-cream dark:bg-gray-900 pt-20">
-      <div className="text-center"><p className="text-[16px] font-semibold">问题未找到</p><button onClick={onBack} className="mt-4 rounded-full bg-blue-500 px-5 py-2.5 text-[13px] font-medium text-white">返回问答</button></div>
+      <div className="text-center"><p className="text-[16px] font-semibold">问题未找到</p><button onClick={onBack} className={cbBtn("primary","sm") + " mt-4"}>返回问答</button></div>
     </div>
   );
 
@@ -30,8 +31,8 @@ export default function QaDetailPage({ questionId, onBack }: Props) {
   const relatedDatasets = MOCK_DATASETS.filter((d) => question.relatedDatasetIds.includes(d.id));
   const relatedArticles = MOCK_ARTICLES.filter((a) => question.relatedArticleIds.includes(a.id));
 
-  const handleReply = (e: React.FormEvent) => { e.preventDefault(); alert("回答已提交 (mock)\n⚠️ 后端需落地：回答CRUD + 通知"); setReplyText(""); };
-  const handleFollowUp = (answerId: string) => { alert("追问已提交 (mock)\n⚠️ 后端需落地"); setFuTexts((p) => ({ ...p, [answerId]: "" })); };
+  const handleReply = (e: React.FormEvent) => { e.preventDefault(); alert("回答已提交 (mock)\n[待后端]：回答CRUD + 通知"); setReplyText(""); };
+  const handleFollowUp = (answerId: string) => { alert("追问已提交 (mock)\n[待后端]"); setFuTexts((p) => ({ ...p, [answerId]: "" })); };
 
   return (
     <div className="min-h-screen bg-cream dark:bg-gray-900">
@@ -43,9 +44,9 @@ export default function QaDetailPage({ questionId, onBack }: Props) {
         <div className="rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-6 mb-6">
           <div className="flex items-center gap-2 flex-wrap mb-3">
             <span className="rounded-full bg-gray-100 dark:bg-gray-700 px-2.5 py-0.5 text-[11px] text-gray-600 dark:text-gray-300">
-              {QA_CATEGORIES.find((c) => c.key === question.category)?.icon} {QA_CATEGORIES.find((c) => c.key === question.category)?.label}
+              {(() => { const cat = QA_CATEGORIES.find((c) => c.key === question.category); if (!cat) return null; const Icon = cat.icon; return <><Icon size={11} className="inline" /> {cat.label}</>; })()}
             </span>
-            {question.featured && <span className="rounded-full bg-amber-50 dark:bg-amber-900/20 px-2.5 py-0.5 text-[11px] font-medium text-amber-600">⭐ 精华</span>}
+            {question.featured && <span className="rounded-full bg-amber-50 dark:bg-amber-900/20 px-2.5 py-0.5 text-[11px] font-medium text-amber-600"><Star size={11} className="inline" /> 精华</span>}
             {question.status === "resolved" && <span className="inline-flex items-center gap-1 rounded-full bg-green-50 dark:bg-green-900/20 px-2.5 py-0.5 text-[11px] font-medium text-green-600"><CheckCircle2 size={10} /> 已采纳最优答案</span>}
             {question.anonymous ? <span className="inline-flex items-center gap-1 text-[11px] text-gray-400"><EyeOff size={10} /> 匿名提问</span> : <span className="text-[11px] text-gray-500"><UserIcon size={10} className="inline mr-1" />{question.authorName}</span>}
           </div>
@@ -63,7 +64,7 @@ export default function QaDetailPage({ questionId, onBack }: Props) {
           {(relatedDatasets.length > 0 || relatedArticles.length > 0) && (
             <div className="mt-4 pt-3 border-t border-gray-100 dark:border-gray-700 flex flex-wrap gap-2">
               {relatedDatasets.map((d) => <a key={d.id} href={"#/dataset/"+d.id} className="inline-flex items-center gap-1 rounded-full border border-blue-200 dark:border-blue-700 px-3 py-1 text-[11px] text-blue-500"><Database size={10} /> {d.name}</a>)}
-              {relatedArticles.map((a) => <a key={a.id} href={"#/knowledge/"+a.id} className="inline-flex items-center gap-1 rounded-full border border-purple-200 dark:border-purple-700 px-3 py-1 text-[11px] text-purple-500"><FileText size={10} /> {a.title}</a>)}
+              {relatedArticles.map((a) => <a key={a.id} href={"#/knowledge/"+a.id} className="inline-flex items-center gap-1 rounded-full border border-blue-200 dark:border-blue-700 px-3 py-1 text-[11px] text-blue-500"><FileText size={10} /> {a.title}</a>)}
             </div>
           )}
         </div>
@@ -115,7 +116,7 @@ export default function QaDetailPage({ questionId, onBack }: Props) {
                 {fuTexts[a.id] !== undefined && (
                   <div className="mt-3 ml-8 flex gap-2">
                     <input value={fuTexts[a.id] ?? ""} onChange={(e) => setFuTexts((p) => ({ ...p, [a.id]: e.target.value }))} placeholder="追问……" className="flex-1 rounded-lg border border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-900 px-3 py-2 text-[12px] outline-none focus:border-blue-500" />
-                    <button onClick={() => handleFollowUp(a.id)} className="rounded-lg bg-blue-500 px-3 py-2 text-[11px] font-medium text-white"><Send size={12} /></button>
+                    <button onClick={() => handleFollowUp(a.id)} className={cbBtn("primary","sm")}><Send size={12} /></button>
                   </div>
                 )}
               </div>
@@ -129,8 +130,8 @@ export default function QaDetailPage({ questionId, onBack }: Props) {
           <form onSubmit={handleReply}>
             <textarea value={replyText} onChange={(e) => setReplyText(e.target.value)} rows={4} placeholder="分享你的技术经验与解决方案（支持Markdown）…" className="w-full rounded-lg border border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-900 px-4 py-3 text-[13px] outline-none focus:border-blue-500 resize-none font-mono" />
             <div className="flex justify-between items-center mt-3">
-              <span className="text-[11px] text-gray-400">⚠️ 后端需落地：回答CRUD + 审核 + 通知推送</span>
-              <button type="submit" disabled={!replyText.trim()} className="inline-flex items-center gap-1.5 rounded-full bg-blue-500 px-5 py-2.5 text-[13px] font-medium text-white hover:bg-blue-600 disabled:opacity-50"><Send size={14} /> 提交回答</button>
+              <span className="text-[11px] text-gray-400"><AlertTriangle size={11} className="mr-1 inline align-[-1px]" />后端需落地：回答CRUD + 审核 + 通知推送</span>
+              <button type="submit" disabled={!replyText.trim()} className={cbBtn("primary","sm")}><Send size={14} /> 提交回答</button>
             </div>
           </form>
         </div>

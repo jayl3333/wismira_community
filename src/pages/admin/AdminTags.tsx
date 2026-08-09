@@ -1,9 +1,10 @@
 import { useState } from "react";
-import { Plus, Trash2, Save } from "lucide-react";
+import { AlertTriangle, Plus, Save, Trash2 } from "lucide-react";
 import AdminLayout from "../../components/admin/AdminLayout";
 import { useToast } from "../../components/Toast";
 import { TAG_POOL } from "../../data/tagPool";
 import type { TagCategory } from "../../data/tagPool";
+import { cbBtn } from "../../components/ui/button";
 
 /** 全局标签管理后台 — 文件路径: src/pages/admin/AdminTags.tsx · Route: #/admin/tags */
 
@@ -35,7 +36,7 @@ export default function AdminTagsPage() {
         <div>
           <h2 className="text-[16px] font-semibold text-gray-900 dark:text-gray-100">标签池管理</h2>
           <p className="text-[12px] text-gray-500 dark:text-gray-400 mt-0.5">
-            管理全局统一标签池，所有页面标签均来源于此。⚠️ 后端需落地：标签CRUD API
+            管理全局统一标签池，所有页面标签均来源于此。<AlertTriangle size={11} className="mr-1 inline align-[-1px]" />后端需落地：标签CRUD API
           </p>
         </div>
         {categories.map((cat) => (
@@ -56,14 +57,14 @@ export default function AdminTagsPage() {
                 onFocus={() => setEditingCat(cat.key)}
                 placeholder="新标签名称" className="flex-1 rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 px-3 py-2 text-[12px] outline-none focus:border-blue-500" />
               <button onClick={() => addTag(cat.key)} disabled={!newTagName.trim()}
-                className="inline-flex items-center gap-1 rounded-lg bg-blue-500 px-3.5 py-2 text-[12px] font-medium text-white hover:bg-blue-600 disabled:opacity-50 transition-colors">
+                className={cbBtn("primary","sm")}>
                 <Plus size={13} /> 添加
               </button>
             </div>
           </div>
         ))}
         <div className="rounded-lg border border-dashed border-amber-200 dark:border-amber-700 bg-amber-50 dark:bg-amber-900/20 p-4 text-[12px] text-amber-700 dark:text-amber-400">
-          ⚠️ 当前为前端 Mock 模式。标签修改仅在当前会话生效，刷新页面后恢复默认。正式上线后需对接标签 CRUD 后端 API，并同步更新所有引用。
+          <AlertTriangle size={11} className="mr-1 inline align-[-1px]" />当前为前端 Mock 模式。标签修改仅在当前会话生效，刷新页面后恢复默认。正式上线后需对接标签 CRUD 后端 API，并同步更新所有引用。
         </div>
       </div>
     </AdminLayout>

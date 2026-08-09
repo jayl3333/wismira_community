@@ -8,6 +8,7 @@ import { useToast } from "../../components/Toast";
 import { useAuth } from "../../hooks/useAuth";
 import { useDatasetStore } from "../../data/DatasetStore";
 import type { Dataset } from "../../types/dataset";
+import { cbBtn } from "../../components/ui/button";
 
 export default function AdminDatasetMyPage() {
   const { mySupplierId } = useAuth();
@@ -35,7 +36,7 @@ export default function AdminDatasetMyPage() {
 
   const cols: Column<Dataset>[] = [
     { key: "name", header: "名称", render: (d) => <span className="font-medium text-gray-900 dark:text-gray-100">{d.name}</span> },
-    { key: "modalities", header: "模态", render: (d) => (<div className="flex flex-wrap gap-1">{d.modalities.slice(0, 2).map((m) => <span key={m} className="rounded-full bg-purple-50 dark:bg-purple-900/30 px-2 py-0.5 text-[10px] font-medium text-purple-600 dark:text-purple-400">{m}</span>)}</div>) },
+    { key: "modalities", header: "模态", render: (d) => (<div className="flex flex-wrap gap-1">{d.modalities.slice(0, 2).map((m) => <span key={m} className="rounded-full bg-blue-50 dark:bg-blue-900/30 px-2 py-0.5 text-[10px] font-medium text-blue-600 dark:text-blue-400">{m}</span>)}</div>) },
     { key: "license", header: "授权", render: (d) => <span className="text-[12px]">{d.license}</span>, className: "text-center" },
     { key: "sampleCount", header: "样本量", render: (d) => <span className="text-gray-500">{(d.sampleCount / 10000).toFixed(1)}万</span>, className: "text-right" },
     { key: "actions", header: "操作", render: (d) => (<div className="flex items-center gap-1.5"><a href={"#/dataset/" + d.id} className="p-1.5 rounded-lg text-gray-400 hover:text-blue-500 hover:bg-blue-50 dark:hover:bg-blue-900/30"><Eye size={14} /></a><button onClick={() => { setEditTarget(d); setFormOpen(true); }} className="p-1.5 rounded-lg text-gray-400 hover:text-amber-500 hover:bg-amber-50 dark:hover:bg-amber-900/30"><Edit size={14} /></button><button onClick={() => setDeleteTarget(d)} className="p-1.5 rounded-lg text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/30"><Trash2 size={14} /></button></div>), className: "text-right" },
@@ -45,7 +46,7 @@ export default function AdminDatasetMyPage() {
     <AdminLayout active="dataset-my">
       <DataTable columns={cols} data={filtered} keyField="id" searchValue={search} onSearchChange={setSearch}
         searchPlaceholder="搜索我的数据集……" emptyText="暂无数据集"
-        actions={<button onClick={() => { setEditTarget(null); setFormOpen(true); }} className="inline-flex items-center gap-1.5 rounded-lg bg-blue-500 px-3.5 py-2 text-[12px] font-medium text-white hover:bg-blue-600"><Plus size={14} /> 新增数据集</button>} />
+        actions={<button onClick={() => { setEditTarget(null); setFormOpen(true); }} className={cbBtn("primary","sm")}><Plus size={14} /> 新增数据集</button>} />
       <ConfirmDialog open={!!deleteTarget} title="确认删除" message={`确定要删除「${deleteTarget?.name ?? ""}」吗？`} onConfirm={handleDelete} onCancel={() => setDeleteTarget(null)} />
       <DatasetFormModal open={formOpen} onClose={() => setFormOpen(false)} onSave={handleSave} edit={editTarget} fixedSupplierId={mySupplierId ?? undefined} />
     </AdminLayout>

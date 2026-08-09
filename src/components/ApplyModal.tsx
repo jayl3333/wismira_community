@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { X, Check } from "lucide-react";
 import { RESOURCE_TYPES } from "../data";
+import { cbBtn } from "./ui/button";
 
 type Props = {
   open: boolean;
@@ -73,7 +74,7 @@ export default function ApplyModal({ open, onClose }: Props) {
             </p>
             <button
               onClick={handleClose}
-              className="mt-6 rounded-full bg-blue-500 px-6 py-2.5 text-[13px] font-medium text-white transition-colors hover:bg-blue-600"
+              className={cbBtn("primary","md") + " mt-6"}
             >
               完成
             </button>
@@ -148,7 +149,7 @@ export default function ApplyModal({ open, onClose }: Props) {
             <button
               type="submit"
               disabled={!canSubmit}
-              className="mt-2 w-full rounded-full bg-blue-500 px-5 py-2.5 text-[13px] font-medium text-white transition-colors hover:bg-blue-600 disabled:cursor-not-allowed disabled:opacity-50"
+              className={cbBtn("primary","sm") + " mt-2 w-full"}
             >
               提交申请
             </button>

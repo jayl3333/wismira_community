@@ -3,16 +3,17 @@ import { Upload, Trash2, Copy, Search } from "lucide-react";
 import AdminLayout from "../../components/admin/AdminLayout";
 import ConfirmDialog from "../../components/ConfirmDialog";
 import { useToast } from "../../components/Toast";
+import { cbBtn } from "../../components/ui/button";
 
 type MockAsset = { id: string; url: string; filename: string; category: string; size: number; uploadedAt: string; refs: number };
 
 const INITIAL_ASSETS: MockAsset[] = [
-  { id: "a1", url: "https://placehold.co/200x200/0d9488/fff?text=Logo1", filename: "supplier-logo-001.png", category: "supplier-logo", size: 48_200, uploadedAt: "2026-08-01", refs: 1 },
-  { id: "a2", url: "https://placehold.co/200x200/2563eb/fff?text=Site1", filename: "site-photo-001.jpg", category: "supplier-site", size: 245_600, uploadedAt: "2026-07-28", refs: 2 },
-  { id: "a3", url: "https://placehold.co/200x200/9333ea/fff?text=Data1", filename: "data-sample-001.png", category: "supplier-data", size: 182_300, uploadedAt: "2026-07-25", refs: 1 },
-  { id: "a4", url: "https://placehold.co/200x200/ea580c/fff?text=Company", filename: "company-logo-agibot.png", category: "company-logo", size: 32_100, uploadedAt: "2026-07-20", refs: 1 },
-  { id: "a5", url: "https://placehold.co/200x200/16a34a/fff?text=DS1", filename: "dataset-sample-001.jpg", category: "dataset-sample", size: 312_000, uploadedAt: "2026-07-15", refs: 3 },
-  { id: "a6", url: "https://placehold.co/200x200/db2777/fff?text=Gen", filename: "general-banner.png", category: "general", size: 89_500, uploadedAt: "2026-07-10", refs: 0 },
+  { id: "a1", url: "https://placehold.co/200x200/0052ff/fff?text=Logo1", filename: "supplier-logo-001.png", category: "supplier-logo", size: 48_200, uploadedAt: "2026-08-01", refs: 1 },
+  { id: "a2", url: "https://placehold.co/200x200/0052ff/fff?text=Site1", filename: "site-photo-001.jpg", category: "supplier-site", size: 245_600, uploadedAt: "2026-07-28", refs: 2 },
+  { id: "a3", url: "https://placehold.co/200x200/0046db/fff?text=Data1", filename: "data-sample-001.png", category: "supplier-data", size: 182_300, uploadedAt: "2026-07-25", refs: 1 },
+  { id: "a4", url: "https://placehold.co/200x200/14b8a6/fff?text=Company", filename: "company-logo-agibot.png", category: "company-logo", size: 32_100, uploadedAt: "2026-07-20", refs: 1 },
+  { id: "a5", url: "https://placehold.co/200x200/115e59/fff?text=DS1", filename: "dataset-sample-001.jpg", category: "dataset-sample", size: 312_000, uploadedAt: "2026-07-15", refs: 3 },
+  { id: "a6", url: "https://placehold.co/200x200/134e4a/fff?text=Gen", filename: "general-banner.png", category: "general", size: 89_500, uploadedAt: "2026-07-10", refs: 0 },
 ];
 
 const CAT_LABELS: Record<string, string> = {
@@ -87,7 +88,7 @@ export default function AdminAssetsPage() {
             {categories.map((c) => (<option key={c} value={c}>{CAT_LABELS[c] ?? c}</option>))}
           </select>
         </div>
-        <button onClick={handleUpload} className="inline-flex items-center gap-1.5 rounded-lg bg-blue-500 px-3.5 py-2 text-[12px] font-medium text-white hover:bg-blue-600 transition-colors">
+        <button onClick={handleUpload} className={cbBtn("primary","sm")}>
           <Upload size={14} /> 上传图片
         </button>
       </div>

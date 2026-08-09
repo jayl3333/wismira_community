@@ -3,6 +3,7 @@ import { Search, MessageCircle, CheckCircle2, Eye, Plus, Clock, Flame } from "lu
 import PageHeader from "../components/PageHeader";
 import { MOCK_QUESTIONS } from "../data/mockQa";
 import { QA_CATEGORIES, type QAQuestion, type QaCategory } from "../types/qa";
+import { cbBtn } from "../components/ui/button";
 
 type Props = { onSelect: (q: QAQuestion) => void };
 type SortKey = "updated" | "pv" | "answers";
@@ -42,7 +43,7 @@ export default function QaListPage({ onSelect }: Props) {
               <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
               <input type="text" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="搜索问题标题或正文……" className="w-full rounded-full border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 pl-9 pr-4 py-2.5 text-[13px] outline-none focus:border-blue-500" />
             </div>
-            <a href="#/qa/ask" className="inline-flex items-center gap-1.5 rounded-full bg-blue-500 px-5 py-2.5 text-[13px] font-medium text-white hover:bg-blue-600 shrink-0"><Plus size={14} /> 提问</a>
+            <a href="#/qa/ask" className={cbBtn("primary","sm") + " shrink-0"}><Plus size={14} /> 提问</a>
           </div>
 
           {/* Filters row */}
@@ -51,7 +52,7 @@ export default function QaListPage({ onSelect }: Props) {
             <div className="flex gap-1.5 overflow-x-auto pb-1 flex-1">
               <button onClick={() => setCatFilter("all")} className={"shrink-0 rounded-full px-3 py-1.5 text-[11px] font-medium " + (catFilter === "all" ? "bg-blue-500 text-white" : "bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300")}>全部</button>
               {QA_CATEGORIES.map((c) => (
-                <button key={c.key} onClick={() => setCatFilter(c.key)} className={"shrink-0 rounded-full px-3 py-1.5 text-[11px] font-medium whitespace-nowrap " + (catFilter === c.key ? "bg-blue-500 text-white" : "bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300")}>{c.icon} {c.label}</button>
+                <button key={c.key} onClick={() => setCatFilter(c.key)} className={"shrink-0 rounded-full px-3 py-1.5 text-[11px] font-medium whitespace-nowrap " + (catFilter === c.key ? "bg-blue-500 text-white" : "bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300")}><c.icon size={13} className="inline" /> {c.label}</button>
               ))}
             </div>
             {/* Status + Sort */}
@@ -81,7 +82,7 @@ export default function QaListPage({ onSelect }: Props) {
                     {q.featured && <span className="shrink-0 inline-flex items-center gap-0.5 rounded-full bg-amber-50 dark:bg-amber-900/20 px-1.5 py-0.5 text-[10px] font-medium text-amber-600"><Flame size={9} /> 精华</span>}
                     {q.status === "resolved" && <span className="shrink-0 rounded-full bg-green-50 dark:bg-green-900/20 px-1.5 py-0.5 text-[10px] font-medium text-green-600">已采纳</span>}
                     <span className="rounded-full bg-gray-100 dark:bg-gray-700 px-2 py-0.5 text-[10px] text-gray-500">
-                      {QA_CATEGORIES.find((c) => c.key === q.category)?.icon} {QA_CATEGORIES.find((c) => c.key === q.category)?.label}
+                      {(() => { const cat = QA_CATEGORIES.find((c) => c.key === q.category); if (!cat) return null; const Icon = cat.icon; return <><Icon size={10} className="inline" /> {cat.label}</>; })()}
                     </span>
                     {q.anonymous && <span className="text-[10px] text-gray-400">匿名</span>}
                   </div>

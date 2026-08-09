@@ -1,10 +1,10 @@
 import type { Dataset } from "../types/dataset";
 
 const SAMPLE_IMG = (i: number, label: string) =>
-  `https://placehold.co/800x600/0d9488/ffffff?text=${encodeURIComponent(label)}+${i}`;
+  `https://placehold.co/800x600/0052ff/ffffff?text=${encodeURIComponent(label)}+${i}`;
 
 const SAMPLE_VID = (i: number, label: string) =>
-  `https://placehold.co/800x600/9333ea/ffffff?text=${encodeURIComponent(label)}+Video+${i}`;
+  `https://placehold.co/800x600/0046db/ffffff?text=${encodeURIComponent(label)}+Video+${i}`;
 
 export const MOCK_DATASETS: Dataset[] = [
   {

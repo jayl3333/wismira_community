@@ -1,4 +1,4 @@
-import { ArrowLeft, Clock, Eye, ExternalLink, Building2, Database, Pin, MessageSquare } from "lucide-react";
+import { AlertTriangle, ArrowLeft, Building2, Clock, Database, ExternalLink, Eye, MessageSquare, Pin } from "lucide-react";
 import { MOCK_ARTICLES } from "../data/mockKnowledge";
 import { useDatasetStore } from "../data/DatasetStore";
 import { ARTICLE_CATEGORIES } from "../types/knowledge";
@@ -6,6 +6,7 @@ import type { KnowledgeArticle } from "../types/knowledge";
 import MarkdownContent from "../components/MarkdownContent";
 import TableOfContents from "../components/TableOfContents";
 import LikeButton from "../components/LikeButton";
+import { cbBtn } from "../components/ui/button";
 
 type Props = { articleId: string; onBack: () => void };
 
@@ -18,7 +19,7 @@ export default function KnowledgeDetail({ articleId, onBack }: Props) {
         <div className="text-center">
           <div className="text-4xl mb-4">{'\u{1F4D6}'}</div>
           <p className="text-[16px] font-semibold text-gray-900 dark:text-gray-100">文章未找到</p>
-          <button onClick={onBack} className="mt-6 inline-flex items-center gap-2 rounded-full bg-blue-500 px-5 py-2.5 text-[13px] font-medium text-white hover:bg-blue-600"><ArrowLeft size={16} /> 返回知识库</button>
+          <button onClick={onBack} className={cbBtn("primary","sm") + " mt-6"}><ArrowLeft size={16} /> 返回知识库</button>
         </div>
       </div>
     );
@@ -107,7 +108,7 @@ export default function KnowledgeDetail({ articleId, onBack }: Props) {
           </h3>
           <div className="rounded-lg border border-dashed border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/50 p-6 text-center">
             <p className="text-[13px] text-gray-400 dark:text-gray-500">评论功能将在后续版本中开放，敬请期待。</p>
-            <p className="mt-1 text-[11px] text-gray-400 dark:text-gray-500">⚠️ 后端需落地：评论CRUD + 审核 + 通知</p>
+            <p className="mt-1 text-[11px] text-gray-400 dark:text-gray-500"><AlertTriangle size={11} className="mr-1 inline align-[-1px]" />后端需落地：评论CRUD + 审核 + 通知</p>
           </div>
         </div>
 

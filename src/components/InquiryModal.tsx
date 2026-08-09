@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { X, Send } from "lucide-react";
 import { useMessageStore } from "../data/MessageStore";
+import { cbBtn } from "./ui/button";
 
 type Props = {
   open: boolean;
@@ -61,7 +62,7 @@ export default function InquiryModal({ open, onClose, supplierId, supplierName }
             <div className="flex h-12 w-12 items-center justify-center rounded-full bg-green-50 text-green-600"><Send size={24} /></div>
             <p className="mt-4 text-[14px] font-medium text-gray-900 dark:text-gray-100">咨询已提交</p>
             <p className="mt-1 text-[13px] text-gray-500 dark:text-gray-400">供应商将尽快与您联系。</p>
-            <button onClick={close} className="mt-6 rounded-full bg-blue-500 px-6 py-2.5 text-[13px] font-medium text-white hover:bg-blue-600">完成</button>
+            <button onClick={close} className={cbBtn("primary","md") + " mt-6"}>完成</button>
           </div>
         ) : (
           <form className="mt-5 space-y-4" onSubmit={handleSubmit}>
@@ -78,7 +79,7 @@ export default function InquiryModal({ open, onClose, supplierId, supplierName }
               <textarea value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} placeholder="请描述您的需求（如：数据类型、数量、预算范围、时间要求等）" rows={4} className="w-full resize-none rounded-card border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 px-3.5 py-2.5 text-[13px] text-gray-900 dark:text-gray-100 outline-none focus:border-blue-500" />
             </div>
             <p className="text-[11px] text-gray-400 dark:text-gray-500">您的联系方式仅用于供应商回复，不会公开显示。</p>
-            <button type="submit" disabled={!canSubmit} className="w-full rounded-full bg-blue-500 px-5 py-2.5 text-[13px] font-medium text-white hover:bg-blue-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors">
+            <button type="submit" disabled={!canSubmit} className={cbBtn("primary","sm") + " w-full"}>
               提交咨询
             </button>
           </form>

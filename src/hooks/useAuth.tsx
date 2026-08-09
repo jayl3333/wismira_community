@@ -54,7 +54,7 @@ export const ADMIN_ROUTE_PERMISSIONS: RoutePermission[] = [
   { path: "reports", allowRoles: [UserRole.ADMIN] },
 ];
 
-// ⚠️ Token 过期模拟：登录后 2 小时自动登出（后端需用真实 JWT expiry）
+//  Token 过期模拟：登录后 2 小时自动登出（后端需用真实 JWT expiry）
 const TOKEN_TTL_MS = 2 * 60 * 60 * 1000;
 
 /**
@@ -84,7 +84,7 @@ export function adminRouteGuard(
   }
 
   // 已审核供应商 → 可访问 supplier-me, dataset-my, dashboard, knowledge, message
-  // ⚠️ 后端必须校验 supplierId 归属，防止越权访问其他供应商数据
+  //  后端必须校验 supplierId 归属，防止越权访问其他供应商数据
   if (role === UserRole.SUPPLIER_APPROVED) {
     const allowed = ["supplier-me", "dataset-my", "dashboard", "knowledge", "message"];
     if (!allowed.includes(childRoute)) {
@@ -139,7 +139,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [store, setStore] = useState<AuthStore>(loadStore);
   const [pendingUsers, setPendingUsers] = useState<Record<string, MockCredential>>({ ...MOCK_USERS });
 
-  // ⚠️ Token 过期自动登出（mock）
+  //  Token 过期自动登出（mock）
   useEffect(() => {
     if (!store.loginTime || store.role === UserRole.GUEST) return;
     const elapsed = Date.now() - store.loginTime;
@@ -182,7 +182,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       role: u.role,
       supplierId: u.supplierId,
       username: u.username,
-      loginTime: Date.now(), // ⚠️ 后端落地改为 JWT iat
+      loginTime: Date.now(), //  后端落地改为 JWT iat
     };
     setStore(newStore);
     saveStore(newStore);

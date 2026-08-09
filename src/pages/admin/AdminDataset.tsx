@@ -5,6 +5,7 @@ import DataTable, { type Column } from "../../components/admin/DataTable";
 import { MOCK_DATASETS } from "../../data/mockDatasets";
 import { MOCK_SUPPLIERS } from "../../data/mockSuppliers";
 import type { Dataset } from "../../types/dataset";
+import { cbBtn } from "../../components/ui/button";
 
 export default function AdminDatasetPage() {
   const [search, setSearch] = useState("");
@@ -31,7 +32,7 @@ export default function AdminDatasetPage() {
     { key: "modalities", header: "模态", render: (d) => (
       <div className="flex flex-wrap gap-1">
         {d.modalities.slice(0, 2).map((m) => (
-          <span key={m} className="rounded-full bg-purple-50 dark:bg-purple-900/30 px-2 py-0.5 text-[10px] font-medium text-purple-600 dark:text-purple-400">{m}</span>
+          <span key={m} className="rounded-full bg-blue-50 dark:bg-blue-900/30 px-2 py-0.5 text-[10px] font-medium text-blue-600 dark:text-blue-400">{m}</span>
         ))}
         {d.modalities.length > 2 && <span className="text-[10px] text-gray-400">+{d.modalities.length - 2}</span>}
       </div>
@@ -65,7 +66,7 @@ export default function AdminDatasetPage() {
         onSearchChange={setSearch}
         searchPlaceholder="搜索数据集名称、模态……"
         actions={
-          <button className="inline-flex items-center gap-1.5 rounded-lg bg-blue-500 px-3.5 py-2 text-[12px] font-medium text-white hover:bg-blue-600 transition-colors">
+          <button className={cbBtn("primary","sm")}>
             <Plus size={14} /> 新增数据集
           </button>
         }

@@ -8,6 +8,7 @@ import { useToast } from "../../components/Toast";
 import { useDatasetStore } from "../../data/DatasetStore";
 import { MOCK_SUPPLIERS } from "../../data/mockSuppliers";
 import type { Dataset } from "../../types/dataset";
+import { cbBtn } from "../../components/ui/button";
 
 export default function AdminDatasetManagePage() {
   const { datasets, add, update, remove } = useDatasetStore();
@@ -43,7 +44,7 @@ export default function AdminDatasetManagePage() {
     <AdminLayout active="dataset-manage">
       <DataTable columns={cols} data={filtered} keyField="id" searchValue={search} onSearchChange={setSearch}
         searchPlaceholder="搜索数据集……"
-        actions={<button onClick={() => { setEditTarget(null); setFormOpen(true); }} className="inline-flex items-center gap-1.5 rounded-lg bg-blue-500 px-3.5 py-2 text-[12px] font-medium text-white hover:bg-blue-600"><Plus size={14} /> 新增数据集</button>} />
+        actions={<button onClick={() => { setEditTarget(null); setFormOpen(true); }} className={cbBtn("primary","sm")}><Plus size={14} /> 新增数据集</button>} />
       <ConfirmDialog open={!!deleteTarget} title="确认删除" message={`确定要删除「${deleteTarget?.name ?? ""}」吗？`} onConfirm={handleDelete} onCancel={() => setDeleteTarget(null)} />
       <DatasetFormModal open={formOpen} onClose={() => setFormOpen(false)} onSave={handleSave} edit={editTarget} />
     </AdminLayout>

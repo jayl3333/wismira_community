@@ -1,10 +1,11 @@
 import { useState } from "react";
-import { ArrowLeft, Copy, Check, Download, ExternalLink, FileText, History } from "lucide-react";
+import { ArrowLeft, Check, Copy, Download, ExternalLink, FileText, History, MessageSquare } from "lucide-react";
 import type { Dataset } from "../types/dataset";
 import { useDatasetStore } from "../data/DatasetStore";
 import { useSupplierStore } from "../data/SupplierStore";
 import { MOCK_ARTICLES } from "../data/mockKnowledge";
 import MediaCarousel from "../components/MediaCarousel";
+import { cbBtn } from "../components/ui/button";
 
 type Props = { datasetId: string; onBack: () => void };
 
@@ -49,7 +50,7 @@ export default function DatasetDetail({ datasetId, onBack }: Props) {
         <div className="text-center">
           <div className="text-4xl mb-4">{'\u{1F4CA}'}</div>
           <p className="text-[16px] font-semibold text-gray-900 dark:text-gray-100">{'数据集未找到'}</p>
-          <button onClick={onBack} className="mt-6 inline-flex items-center gap-2 rounded-full bg-blue-500 px-5 py-2.5 text-[13px] font-medium text-white hover:bg-blue-600">
+          <button onClick={onBack} className={cbBtn("primary","sm") + " mt-6"}>
             <ArrowLeft size={16} /> {'返回数据集列表'}
           </button>
         </div>
@@ -152,13 +153,13 @@ export default function DatasetDetail({ datasetId, onBack }: Props) {
             {/* CTA buttons */}
             <div className="mt-5 flex flex-wrap gap-3">
               {!isCommercial ? (
-                <a href="#" className="inline-flex items-center gap-2 rounded-full bg-blue-500 px-5 py-2.5 text-[13px] font-medium text-white hover:bg-blue-600 transition-colors">
+                <a href="#" className={cbBtn("primary","sm")}>
                   <Download size={14} /> {'下载数据集'}
                 </a>
               ) : null}
               {isCommercial ? (
                 <a href={supplierHref} className="inline-flex items-center gap-2 rounded-full bg-amber-500 px-5 py-2.5 text-[13px] font-medium text-white hover:bg-amber-600 transition-colors">
-                  {'💬 联系供应商询价'}
+                  <MessageSquare size={13} className="inline" /> 联系供应商询价
                 </a>
               ) : null}
               <button onClick={handleCopyBibtex} className="inline-flex items-center gap-2 rounded-full border border-gray-300 dark:border-gray-600 px-5 py-2.5 text-[13px] font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
@@ -188,7 +189,7 @@ export default function DatasetDetail({ datasetId, onBack }: Props) {
               </h3>
               <div className="flex flex-wrap gap-1.5">
                 {ds.modalities.map(function (m) {
-                  return <span key={m} className="rounded-full bg-purple-50 dark:bg-purple-900/30 px-2.5 py-0.5 text-[11px] font-medium text-purple-600 dark:text-purple-400">{m}</span>;
+                  return <span key={m} className="rounded-full bg-blue-50 dark:bg-blue-900/30 px-2.5 py-0.5 text-[11px] font-medium text-blue-600 dark:text-blue-400">{m}</span>;
                 })}
               </div>
             </div>
@@ -198,7 +199,7 @@ export default function DatasetDetail({ datasetId, onBack }: Props) {
               </h3>
               <div className="flex flex-wrap gap-1.5">
                 {ds.hardware.map(function (h) {
-                  return <span key={h} className="rounded-full bg-teal-50 dark:bg-teal-900/30 px-2.5 py-0.5 text-[11px] font-medium text-teal-600 dark:text-teal-400">{h}</span>;
+                  return <span key={h} className="rounded-full bg-blue-50 dark:bg-blue-900/30 px-2.5 py-0.5 text-[11px] font-medium text-blue-600 dark:text-blue-400">{h}</span>;
                 })}
               </div>
             </div>

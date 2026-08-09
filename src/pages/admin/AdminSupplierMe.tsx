@@ -1,11 +1,11 @@
 import { useState } from "react";
-import { Save } from "lucide-react";
+import { AlertTriangle, RefreshCw, Save } from "lucide-react";
 import AdminLayout from "../../components/admin/AdminLayout";
 import { useAuth } from "../../hooks/useAuth";
 import { useSupplierStore } from "../../data/SupplierStore";
 import { useToast } from "../../components/Toast";
-import { RefreshCw } from "lucide-react";
 import { TAG_POOL } from "../../data/tagPool";
+import { cbBtn } from "../../components/ui/button";
 
 export default function AdminSupplierMePage() {
   const { mySupplierId, role } = useAuth();
@@ -45,7 +45,7 @@ export default function AdminSupplierMePage() {
       <div className="max-w-2xl">
         {supplier.auditStatus === "pending" && (
           <div className="mb-5 rounded-xl border border-amber-200 dark:border-amber-700 bg-amber-50 dark:bg-amber-900/20 p-4 text-[13px] text-amber-700 dark:text-amber-400">
-            ⚠️ 你的供应商账号正在审核中。审核通过后，你的供应商页面将在社区前台展示。
+            <AlertTriangle size={11} className="mr-1 inline align-[-1px]" />你的供应商账号正在审核中。审核通过后，你的供应商页面将在社区前台展示。
           </div>
         )}
         {supplier.auditStatus === "rejected" && (
@@ -98,8 +98,8 @@ export default function AdminSupplierMePage() {
             toast("供应商资料已保存，前台已同步更新");
             setSaved(true); setTimeout(() => setSaved(false), 2000);
           }}
-            className="inline-flex items-center gap-2 rounded-lg bg-blue-500 px-4 py-2.5 text-[13px] font-medium text-white hover:bg-blue-600 transition-colors">
-            <Save size={14} /> {saved ? "已保存 ✓" : "保存修改"}
+            className={cbBtn("primary","sm")}>
+            <Save size={14} /> {saved ? "已保存" : "保存修改"}
           </button>
         </div>
 

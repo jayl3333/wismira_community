@@ -1,9 +1,10 @@
 import { useMemo, useState } from "react";
-import { ArrowUpDown, Search, X, GitCompare } from "lucide-react";
+import { ArrowUpDown, BarChart3, GitCompare, Search, X } from "lucide-react";
 import type { Dataset } from "../types/dataset";
 import { useDatasetStore } from "../data/DatasetStore";
 import { TAG_POOL } from "../data/tagPool";
 import FavoriteButton from "../components/FavoriteButton";
+import { cbBtn } from "../components/ui/button";
 
 type Props = {
   onSelect: (dataset: Dataset) => void;
@@ -163,7 +164,7 @@ export default function DatasetsPage({ onSelect }: Props) {
                   <button key={v} onClick={() => setLicenseFilter(v)} className={`rounded-full px-3 py-1.5 text-[11px] font-medium transition-colors ${
                     licenseFilter === v ? "bg-blue-500 text-white" : "bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600"
                   }`}>
-                    {v === "" ? "全部" : v === "open" ? "🔓 开源" : v === "commercial" ? "💰 商业" : v === "academic" ? "🎓 学术" : "📝 定制"}
+                    {v === "" ? "全部" : v === "open" ? "开源" : v === "commercial" ? "商业" : v === "academic" ? "学术" : "定制"}
                   </button>
                 ))}
               </div>
@@ -174,7 +175,7 @@ export default function DatasetsPage({ onSelect }: Props) {
               <div className="flex flex-wrap gap-1.5">
                 {modalityOptions.map((t) => (
                   <button key={t} onClick={() => setSelectedModalities(toggleFilter(selectedModalities, t))} className={`rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors ${
-                    selectedModalities.has(t) ? "bg-purple-500 text-white" : "bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600"
+                    selectedModalities.has(t) ? "bg-blue-500 text-white" : "bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600"
                   }`}>{t}</button>
                 ))}
               </div>
@@ -185,7 +186,7 @@ export default function DatasetsPage({ onSelect }: Props) {
               <div className="flex flex-wrap gap-1.5">
                 {hardwareOptions.map((t) => (
                   <button key={t} onClick={() => setSelectedHardware(toggleFilter(selectedHardware, t))} className={`rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors ${
-                    selectedHardware.has(t) ? "bg-teal-500 text-white" : "bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600"
+                    selectedHardware.has(t) ? "bg-blue-500 text-white" : "bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600"
                   }`}>{t}</button>
                 ))}
               </div>
@@ -238,7 +239,7 @@ export default function DatasetsPage({ onSelect }: Props) {
                     "bg-blue-50 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400"
                   }`}>{ds.license === "open" ? "开源" : ds.license === "commercial" ? "商业" : ds.license === "academic" ? "学术" : "定制"}</span>
                   {ds.modalities.slice(0, 2).map((m) => (
-                    <span key={m} className="rounded-full bg-purple-50 dark:bg-purple-900/30 px-2 py-0.5 text-[10px] font-medium text-purple-600 dark:text-purple-400">{m}</span>
+                    <span key={m} className="rounded-full bg-blue-50 dark:bg-blue-900/30 px-2 py-0.5 text-[10px] font-medium text-blue-600 dark:text-blue-400">{m}</span>
                   ))}
                 </div>
                 <div className="mt-3 flex items-center justify-between border-t border-gray-100 dark:border-gray-700 pt-3">
@@ -251,7 +252,7 @@ export default function DatasetsPage({ onSelect }: Props) {
           </div>
         ) : (
           <div className="rounded-card border border-dashed border-gray-300 dark:border-gray-600 bg-white/60 dark:bg-gray-800/60 px-6 py-14 text-center">
-            <div className="text-2xl">📊</div>
+            <div className="text-2xl text-gray-300"><BarChart3 size={28} /></div>
             <p className="mt-3 text-[14px] font-medium text-gray-900 dark:text-gray-100">无匹配数据集</p>
             <p className="mt-1 text-[13px] text-gray-500 dark:text-gray-400">尝试调整筛选条件或搜索关键词。</p>
           </div>
@@ -269,7 +270,7 @@ export default function DatasetsPage({ onSelect }: Props) {
               <button onClick={() => {
                 const ids = Array.from(compareIds).join(",");
                 window.location.hash = "#/datasets/compare?ids=" + ids;
-              }} className="rounded-lg bg-blue-500 px-4 py-2 text-[12px] font-medium text-white hover:bg-blue-600 transition-colors">
+              }} className={cbBtn("primary", "sm")}>
                 开始对比 →
               </button>
             </div>

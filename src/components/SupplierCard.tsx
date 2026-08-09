@@ -1,5 +1,6 @@
 import FavoriteButton from "./FavoriteButton";
 import type { Supplier } from "../types/supplier";
+import { Eye, MessageSquare } from "lucide-react";
 
 type Props = {
   supplier: Supplier;
@@ -56,7 +57,7 @@ export default function SupplierCard({ supplier, onClick }: Props) {
       {/* Tags */}
       <div className="mb-3 flex flex-wrap gap-1.5">
         {supplier.tags.slice(0, 4).map((tag) => (
-          <span key={tag} className="rounded-full bg-purple-50 dark:bg-purple-900/30 px-2 py-0.5 text-[11px] font-medium text-purple-600 dark:text-purple-400">
+          <span key={tag} className="rounded-full bg-blue-50 dark:bg-blue-900/30 px-2 py-0.5 text-[11px] font-medium text-blue-600 dark:text-blue-400">
             {tag}
           </span>
         ))}
@@ -64,8 +65,8 @@ export default function SupplierCard({ supplier, onClick }: Props) {
 
       {/* Footer */}
       <div className="mt-auto flex items-center justify-between border-t border-gray-100 dark:border-gray-700 pt-3 text-[12px]">
-        <span className="text-gray-500 dark:text-gray-400">
-          👁 {supplier.pvCount.toLocaleString()} · 💬 {supplier.inquiryCount}
+        <span className="font-mono text-gray-500 dark:text-gray-400">
+          <Eye size={12} className="inline" /> {supplier.pvCount.toLocaleString()} · <MessageSquare size={12} className="inline" /> {supplier.inquiryCount}
         </span>
         <span className="text-blue-500 dark:text-blue-400 transition-transform duration-200 group-hover:translate-x-1">
           查看 →

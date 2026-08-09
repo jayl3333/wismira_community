@@ -1,5 +1,5 @@
 import { useState, useMemo } from "react";
-import { ExternalLink, Clock, Eye, ChevronRight } from "lucide-react";
+import { ChevronRight, Clock, ExternalLink, Eye, Pin } from "lucide-react";
 import PageHeader from "../components/PageHeader";
 import { MOCK_ARTICLES } from "../data/mockKnowledge";
 import { ARTICLE_CATEGORIES } from "../types/knowledge";
@@ -70,7 +70,7 @@ export default function KnowledgePage({ onSelect }: Props) {
                 </div>
                 <div className="flex flex-col flex-1 p-5">
                   <div className="flex items-center gap-2 mb-2">
-                    {a.pinned && <span className="rounded-full bg-amber-50 dark:bg-amber-900/30 px-2 py-0.5 text-[10px] font-medium text-amber-600 dark:text-amber-400">📌 置顶</span>}
+                    {a.pinned && <span className="rounded-full bg-amber-50 dark:bg-amber-900/30 px-2 py-0.5 text-[10px] font-medium text-amber-600 dark:text-amber-400"><Pin size={10} className="inline" /> 置顶</span>}
                     <span className="rounded-full bg-blue-50 dark:bg-blue-900/30 px-2 py-0.5 text-[10px] font-medium text-blue-600 dark:text-blue-400">
                       {ARTICLE_CATEGORIES.find((c) => c.key === a.category)?.label ?? a.category}
                     </span>

@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { COMPANIES, RESOURCE_TYPES, type BaseCompany, type ResourceCompany } from "../data";
+import { Inbox } from "lucide-react";
 
 type Props = {
   companies?: BaseCompany[];
@@ -100,7 +101,7 @@ export default function CompanyLibrary({
         </div>
       ) : (
         <div className="rounded-card border border-dashed border-gray-300 bg-white/60 px-6 py-14 text-center">
-          <div className="text-2xl">📭</div>
+          <div className="text-2xl text-gray-300"><Inbox size={28} /></div>
           <p className="mt-3 text-[14px] font-medium text-gray-900">
             暂无公司信息
           </p>

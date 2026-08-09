@@ -3,6 +3,7 @@ import { X, Save } from "lucide-react";
 import { useToast } from "../Toast";
 import { TAG_POOL } from "../../data/tagPool";
 import type { Dataset, DataModality, DatasetLicense } from "../../types/dataset";
+import { cbBtn } from "../ui/button";
 
 type Props = {
   open: boolean;
@@ -19,8 +20,8 @@ const EMPTY: Dataset = {
 };
 
 const LICENSE_OPTS: { value: DatasetLicense; label: string }[] = [
-  { value: "open", label: "🔓 开源" }, { value: "academic", label: "🎓 学术" },
-  { value: "commercial", label: "💰 商业" }, { value: "custom", label: "📝 定制" },
+  { value: "open", label: "开源" }, { value: "academic", label: "学术" },
+  { value: "commercial", label: "商业" }, { value: "custom", label: "定制" },
 ];
 
 export default function DatasetFormModal({ open, onClose, onSave, edit, fixedSupplierId }: Props) {
@@ -118,7 +119,7 @@ export default function DatasetFormModal({ open, onClose, onSave, edit, fixedSup
             <label className="mb-1 block text-[13px] font-medium text-gray-700 dark:text-gray-300">数据模态</label>
             <div className="flex flex-wrap gap-1.5">{modalityOpts.map((t) => (
               <button key={t} type="button" onClick={() => toggleArr("modalities", t)}
-                className={"rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors " + (form.modalities.includes(t as DataModality) ? "bg-purple-500 text-white" : "bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600")}>{t}</button>
+                className={"rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors " + (form.modalities.includes(t as DataModality) ? "bg-blue-500 text-white" : "bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600")}>{t}</button>
             ))}</div>
           </div>
 
@@ -126,7 +127,7 @@ export default function DatasetFormModal({ open, onClose, onSave, edit, fixedSup
             <label className="mb-1 block text-[13px] font-medium text-gray-700 dark:text-gray-300">采集硬件</label>
             <div className="flex flex-wrap gap-1.5">{hardwareOpts.map((t) => (
               <button key={t} type="button" onClick={() => toggleArr("hardware", t)}
-                className={"rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors " + (form.hardware.includes(t) ? "bg-teal-500 text-white" : "bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600")}>{t}</button>
+                className={"rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors " + (form.hardware.includes(t) ? "bg-blue-500 text-white" : "bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600")}>{t}</button>
             ))}</div>
           </div>
 
@@ -146,7 +147,7 @@ export default function DatasetFormModal({ open, onClose, onSave, edit, fixedSup
 
           <div className="flex justify-end gap-2 pt-2">
             <button type="button" onClick={onClose} className="rounded-lg border border-gray-200 dark:border-gray-600 px-4 py-2.5 text-[13px] font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700">取消</button>
-            <button type="submit" disabled={!canSave} className="inline-flex items-center gap-1.5 rounded-lg bg-blue-500 px-4 py-2.5 text-[13px] font-medium text-white hover:bg-blue-600 disabled:opacity-50 disabled:cursor-not-allowed"><Save size={14} /> 保存</button>
+            <button type="submit" disabled={!canSave} className={cbBtn("primary","sm")}><Save size={14} /> 保存</button>
           </div>
         </form>
       </div>

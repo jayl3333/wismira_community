@@ -4,6 +4,7 @@ import AdminLayout from "../../components/admin/AdminLayout";
 import DataTable, { type Column } from "../../components/admin/DataTable";
 import { MOCK_SUPPLIERS } from "../../data/mockSuppliers";
 import type { Supplier, AuditStatus } from "../../types/supplier";
+import { cbBtn } from "../../components/ui/button";
 
 const STATUS_MAP: Record<AuditStatus, { label: string; cls: string }> = {
   pending:  { label: "待审核", cls: "bg-yellow-50 text-yellow-600 dark:bg-yellow-900/30 dark:text-yellow-400" },
@@ -71,7 +72,7 @@ export default function AdminSupplierPage() {
         onSearchChange={setSearch}
         searchPlaceholder="搜索供应商名称或标签……"
         actions={
-          <button className="inline-flex items-center gap-1.5 rounded-lg bg-blue-500 px-3.5 py-2 text-[12px] font-medium text-white hover:bg-blue-600 transition-colors">
+          <button className={cbBtn("primary","sm")}>
             <Plus size={14} /> 新增供应商
           </button>
         }

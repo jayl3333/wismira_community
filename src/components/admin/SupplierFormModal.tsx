@@ -3,6 +3,7 @@ import { X, Save } from "lucide-react";
 import { useToast } from "../Toast";
 import { TAG_POOL } from "../../data/tagPool";
 import type { Supplier, AuditStatus, MediaItem } from "../../types/supplier";
+import { cbBtn } from "../ui/button";
 
 type Props = {
   open: boolean;
@@ -124,7 +125,7 @@ export default function SupplierFormModal({ open, onClose, onSave, edit }: Props
 
           <div className="flex justify-end gap-2 pt-2">
             <button type="button" onClick={onClose} className="rounded-lg border border-gray-200 dark:border-gray-600 px-4 py-2.5 text-[13px] font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700">取消</button>
-            <button type="submit" disabled={!canSave} className="inline-flex items-center gap-1.5 rounded-lg bg-blue-500 px-4 py-2.5 text-[13px] font-medium text-white hover:bg-blue-600 disabled:opacity-50 disabled:cursor-not-allowed"><Save size={14} /> 保存</button>
+            <button type="submit" disabled={!canSave} className={cbBtn("primary","sm")}><Save size={14} /> 保存</button>
           </div>
         </form>
       </div>

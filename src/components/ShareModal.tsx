@@ -4,6 +4,7 @@ import html2canvas from "html2canvas";
 import BusinessCard from "./BusinessCard";
 import { useToast } from "./Toast";
 import type { Supplier } from "../types/supplier";
+import { cbBtn } from "./ui/button";
 
 type Props = { open: boolean; onClose: () => void; supplier: Supplier };
 
@@ -86,7 +87,7 @@ export default function ShareModal({ open, onClose, supplier }: Props) {
           <BusinessCard supplier={supplier} style={style} />
         </div>
         <div className="flex items-center gap-3 px-6 py-4 border-t border-gray-100 dark:border-gray-700">
-          <button onClick={handleSave} disabled={saving} className="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-blue-500 px-5 py-2.5 text-[13px] font-medium text-white hover:bg-blue-600 disabled:opacity-60">
+          <button onClick={handleSave} disabled={saving} className={cbBtn("primary","sm") + " flex-1"}>
             {saving ? <Loader2 size={14} className="animate-spin" /> : <Download size={14} />}
             {saving ? "生成中…" : "保存高清图片"}
           </button>

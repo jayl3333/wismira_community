@@ -7,6 +7,7 @@ import SupplierFormModal from "../../components/admin/SupplierFormModal";
 import { useToast } from "../../components/Toast";
 import { useSupplierStore } from "../../data/SupplierStore";
 import type { Supplier } from "../../types/supplier";
+import { cbBtn } from "../../components/ui/button";
 
 const STATUS_MAP: Record<string, { label: string; cls: string }> = {
   pending: { label: "待审核", cls: "bg-yellow-50 text-yellow-600 dark:bg-yellow-900/30 dark:text-yellow-400" },
@@ -58,7 +59,7 @@ export default function AdminSupplierManagePage() {
     <AdminLayout active="supplier-manage">
       <DataTable columns={columns} data={filtered} keyField="id" searchValue={search} onSearchChange={setSearch}
         searchPlaceholder="搜索供应商……"
-        actions={<button onClick={() => { setEditTarget(null); setFormOpen(true); }} className="inline-flex items-center gap-1.5 rounded-lg bg-blue-500 px-3.5 py-2 text-[12px] font-medium text-white hover:bg-blue-600 transition-colors"><Plus size={14} /> 新增供应商</button>} />
+        actions={<button onClick={() => { setEditTarget(null); setFormOpen(true); }} className={cbBtn("primary","sm")}><Plus size={14} /> 新增供应商</button>} />
       <ConfirmDialog open={!!deleteTarget} title="确认删除" message={`确定要删除「${deleteTarget?.name ?? ""}」吗？`} onConfirm={handleDelete} onCancel={() => setDeleteTarget(null)} />
       <SupplierFormModal open={formOpen} onClose={() => setFormOpen(false)} onSave={handleSave} edit={editTarget} />
     </AdminLayout>

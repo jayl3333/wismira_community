@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { Building2, User, Mail, FileText, Check, ArrowLeft } from "lucide-react";
+import { AlertTriangle, ArrowLeft, Building2, Check, FileText, Mail, User } from "lucide-react";
 import Logo from "../components/Logo";
 import { TAG_POOL } from "../data/tagPool";
+import { cbBtn } from "../components/ui/button";
 
 /**
  * RegisterPage — 供应商入驻申请页
@@ -47,7 +48,7 @@ export default function RegisterPage() {
           <p className="mt-2 text-[13px] text-gray-400 dark:text-gray-500">
             审核期间可登录查看审核进度。登录账号：supplier_pending / 123456
           </p>
-          <a href="#/" className="mt-6 inline-flex items-center gap-2 rounded-full bg-blue-500 px-6 py-3 text-[14px] font-medium text-white hover:bg-blue-600 transition-colors">
+          <a href="#/" className={cbBtn("primary","md") + " mt-6"}>
             <ArrowLeft size={16} /> 返回首页
           </a>
         </div>
@@ -136,7 +137,7 @@ export default function RegisterPage() {
               <div className="flex flex-wrap gap-1.5">
                 {(TAG_POOL.find((c) => c.key === "hardware")?.tags ?? []).map((t) => (
                   <button key={t} type="button" onClick={() => { setForm((f) => ({ ...f, hardwareTags: f.hardwareTags?.includes(t) ? f.hardwareTags.filter((x: string) => x !== t) : [...(f.hardwareTags ?? []), t] })); }}
-                    className={"rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors " + ((form as any).hardwareTags?.includes(t) ? "bg-teal-500 text-white" : "bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600")}>{t}</button>
+                    className={"rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors " + ((form as any).hardwareTags?.includes(t) ? "bg-blue-500 text-white" : "bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600")}>{t}</button>
                 ))}
               </div>
             </div>
@@ -149,11 +150,11 @@ export default function RegisterPage() {
             </div>
 
             <div className="rounded-lg bg-amber-50 dark:bg-amber-900/20 p-3 text-[12px] text-amber-700 dark:text-amber-400">
-              ⚠️ 联系邮箱仅用于审核沟通，不会在前台公开显示。Logo 和场地图片可在审核通过后在后台管理中上传。
+              <AlertTriangle size={11} className="mr-1 inline align-[-1px]" />联系邮箱仅用于审核沟通，不会在前台公开显示。Logo 和场地图片可在审核通过后在后台管理中上传。
             </div>
 
             <button type="submit" disabled={!canSubmit}
-              className="w-full rounded-full bg-blue-500 px-5 py-2.5 text-[13px] font-medium text-white hover:bg-blue-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors">
+              className={cbBtn("primary","sm") + " w-full"}>
               提交入驻申请
             </button>
           </form>

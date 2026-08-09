@@ -7,6 +7,7 @@ import { useToast } from "../../components/Toast";
 import { MOCK_ARTICLES } from "../../data/mockKnowledge";
 import { ARTICLE_CATEGORIES } from "../../types/knowledge";
 import type { KnowledgeArticle } from "../../types/knowledge";
+import { cbBtn } from "../../components/ui/button";
 
 /**
  * AdminKnowledgePage — 管理员/供应商管理知识文章
@@ -48,7 +49,7 @@ export default function AdminKnowledgePage() {
     <AdminLayout active="knowledge">
       <DataTable columns={cols} data={filtered} keyField="id" searchValue={search} onSearchChange={setSearch}
         searchPlaceholder="搜索文章标题或标签……"
-        actions={<button onClick={() => toast("发布文章表单 (富文本编辑器待接入)")} className="inline-flex items-center gap-1.5 rounded-lg bg-blue-500 px-3.5 py-2 text-[12px] font-medium text-white hover:bg-blue-600"><Plus size={14} /> 发布文章</button>} />
+        actions={<button onClick={() => toast("发布文章表单 (富文本编辑器待接入)")} className={cbBtn("primary","sm")}><Plus size={14} /> 发布文章</button>} />
       <ConfirmDialog open={!!deleteTarget} title="确认删除" message={`确定要删除「${deleteTarget?.title ?? ""}」吗？`} onConfirm={handleDelete} onCancel={() => setDeleteTarget(null)} />
     </AdminLayout>
   );

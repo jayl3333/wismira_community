@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { User, Lock, Eye, EyeOff, AlertCircle, ArrowRight } from "lucide-react";
 import Logo from "../components/Logo";
 import { useAuth } from "../hooks/useAuth";
+import { cbBtn } from "../components/ui/button";
 
 type Props = { onLoginSuccess: () => void; redirectAfter?: string };
 
@@ -83,7 +84,7 @@ export default function LoginPage({ onLoginSuccess, redirectAfter }: Props) {
             </div>
 
             <button type="submit" disabled={!username.trim() || !password || loading}
-              className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-blue-500 px-5 py-2.5 text-[13px] font-medium text-white hover:bg-blue-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors">
+              className={cbBtn("primary","sm") + " w-full"}>
               {loading ? "登录中…" : <>登录 <ArrowRight size={14} /></>}
             </button>
           </form>

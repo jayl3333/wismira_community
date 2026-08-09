@@ -8,10 +8,10 @@ function vid(url: string, poster?: string, alt?: string): MediaItem {
 }
 
 const PLH = {
-  site: (i: number) => `https://placehold.co/800x600/0d9488/ffffff?text=Site+${i}`,
-  data: (i: number) => `https://placehold.co/800x600/9333ea/ffffff?text=Data+${i}`,
-  cover: (i: number) => `https://placehold.co/400x300/2563eb/ffffff?text=Cover+${i}`,
-  logo: (n: string) => `https://placehold.co/200x200/0d9488/ffffff?text=${encodeURIComponent(n.slice(0, 4))}`,
+  site: (i: number) => `https://placehold.co/800x600/0052ff/ffffff?text=Site+${i}`,
+  data: (i: number) => `https://placehold.co/800x600/0046db/ffffff?text=Data+${i}`,
+  cover: (i: number) => `https://placehold.co/400x300/0052ff/ffffff?text=Cover+${i}`,
+  logo: (n: string) => `https://placehold.co/200x200/0052ff/ffffff?text=${encodeURIComponent(n.slice(0, 4))}`,
 };
 
 export const MOCK_SUPPLIERS: Supplier[] = [
@@ -31,7 +31,7 @@ export const MOCK_SUPPLIERS: Supplier[] = [
     ],
     dataResourceImages: [
       img(PLH.data(1), "RGB-D 数据样例"),
-      vid("https://placehold.co/800x600/9333ea/ffffff?text=Demo+Video", PLH.data(2), "数据采集演示视频"),
+      vid("https://placehold.co/800x600/0046db/ffffff?text=Demo+Video", PLH.data(2), "数据采集演示视频"),
       img(PLH.data(3), "标注工具界面"),
     ],
     datasets: [
@@ -98,7 +98,7 @@ export const MOCK_SUPPLIERS: Supplier[] = [
       img(PLH.data(8), "仿真抓取样例"),
       img(PLH.data(9), "域随机化对比"),
       img(PLH.data(10), "Sim2Real迁移报告"),
-      vid("https://placehold.co/800x600/9333ea/ffffff?text=Sim+Demo", PLH.data(11), "仿真数据生成演示"),
+      vid("https://placehold.co/800x600/0046db/ffffff?text=Sim+Demo", PLH.data(11), "仿真数据生成演示"),
     ],
     datasets: [
       { name: "大规模抓取仿真数据集", desc: "基于Isaac Sim的百万级抓取仿真样本，含域随机化参数。", coverUrl: PLH.cover(6) },

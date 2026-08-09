@@ -1,50 +1,158 @@
 import Logo from "./Logo";
 
-const FOOTER_LINKS = [
-  { label: "企业名录", href: "#/companies" },
-  { label: "供应商", href: "#/suppliers" },
-  { label: "数据集", href: "#/datasets" },
-  { label: "知识库", href: "#/knowledge" },
-  { label: "问答社区", href: "#/qa" },
-  { label: "关于我们", href: "#/about" },
-  { label: "合规声明", href: "#/compliance" },
+const FOOTER_COLUMNS = [
+  {
+    title: "平台",
+    links: [
+      { label: "企业名录", href: "#/companies" },
+      { label: "供应商", href: "#/suppliers" },
+      { label: "数据集", href: "#/datasets" },
+      { label: "知识库", href: "#/knowledge" },
+      { label: "问答社区", href: "#/qa" },
+    ],
+  },
+  {
+    title: "社区",
+    links: [
+      { label: "关于我们", href: "#/about" },
+      { label: "合规声明", href: "#/compliance" },
+      { label: "加入我们", href: "#/register" },
+      { label: "商务合作", href: "#/contact" },
+    ],
+  },
+  {
+    title: "资源",
+    links: [
+      { label: "隐私协议", href: "#/compliance" },
+      { label: "人体数据采集声明", href: "#/compliance" },
+      { label: "授权使用协议", href: "#/compliance" },
+    ],
+  },
+];
+
+const SOCIAL_LINKS = [
+  {
+    label: "bilibili",
+    href: "#",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5" aria-hidden="true">
+        <path d="M17.813 4.653h.854c1.51.054 2.769.578 3.773 1.574 1.004.995 1.524 2.249 1.56 3.76v7.36c-.036 1.51-.556 2.769-1.56 3.773s-2.262 1.524-3.773 1.56H5.333c-1.51-.036-2.769-.556-3.773-1.56S.036 18.858 0 17.347v-7.36c.036-1.511.556-2.765 1.56-3.76 1.004-.996 2.262-1.52 3.773-1.574h.774l-1.174-1.12a1.234 1.234 0 0 1-.373-.906c0-.356.124-.658.373-.907l.027-.027c.267-.249.573-.373.92-.373.347 0 .653.124.92.373L9.653 4.44c.071.071.134.142.187.213h4.267a.836.836 0 0 1 .16-.213l2.853-2.747c.267-.249.573-.373.92-.373.347 0 .662.151.929.4.267.249.391.551.391.907 0 .355-.124.657-.373.906zM5.333 7.24c-.746.018-1.373.276-1.88.773-.506.498-.769 1.13-.786 1.894v7.52c.017.764.28 1.395.786 1.893.507.498 1.134.756 1.88.773h13.334c.746-.017 1.373-.275 1.88-.773.506-.498.769-1.129.786-1.893v-7.52c-.017-.765-.28-1.396-.786-1.894-.507-.497-1.134-.755-1.88-.773zM8 11.107c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c0-.373.129-.689.386-.947.258-.257.574-.386.947-.386zm8 0c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c.017-.391.15-.711.4-.96.249-.249.56-.373.933-.373Z" />
+      </svg>
+    ),
+  },
+  {
+    label: "抖音",
+    href: "#",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5" aria-hidden="true">
+        <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" />
+      </svg>
+    ),
+  },
+  {
+    label: "微博",
+    href: "#",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5" aria-hidden="true">
+        <path d="M10.098 20.323c-3.977.391-7.414-1.406-7.672-4.02-.259-2.609 2.759-5.047 6.74-5.441 3.979-.394 7.413 1.404 7.671 4.018.259 2.6-2.759 5.049-6.737 5.439l-.002.004zM9.05 17.219c-.384.616-1.208.884-1.829.602-.612-.279-.793-.991-.406-1.593.379-.595 1.176-.861 1.793-.601.622.263.82.972.442 1.592zm1.27-1.627c-.141.237-.449.353-.689.253-.236-.09-.313-.361-.177-.586.138-.227.436-.346.672-.24.239.09.315.36.18.601l.014-.028zm.176-2.719c-1.893-.493-4.033.45-4.857 2.118-.836 1.704-.026 3.591 1.886 4.21 1.983.64 4.318-.341 5.132-2.179.8-1.793-.201-3.642-2.161-4.149zm7.563-1.224c-.346-.105-.57-.18-.405-.615.375-.977.42-1.804 0-2.404-.781-1.112-2.915-1.053-5.364-.03 0 0-.766.331-.571-.271.376-1.217.315-2.224-.27-2.809-1.338-1.337-4.869.045-7.888 3.08C1.309 10.87 0 13.273 0 15.348c0 3.981 5.099 6.395 10.086 6.395 6.536 0 10.888-3.801 10.888-6.82 0-1.822-1.547-2.854-2.915-3.284v.01zm1.908-5.092c-.766-.856-1.908-1.187-2.96-.962-.436.09-.706.511-.616.932.09.42.511.691.932.602.511-.105 1.067.044 1.442.465.376.421.466.977.316 1.473-.136.406.089.856.51.992.405.119.857-.105.992-.512.33-1.021.12-2.178-.646-3.035l.03.045zm2.418-2.195c-1.576-1.757-3.905-2.419-6.054-1.968-.496.104-.812.587-.706 1.081.104.496.586.813 1.082.707 1.532-.331 3.185.15 4.296 1.383 1.112 1.246 1.429 2.943.947 4.416-.165.48.106 1.007.586 1.157.479.165.991-.104 1.157-.586.675-2.088.241-4.478-1.338-6.235l.03.045z" />
+      </svg>
+    ),
+  },
+  {
+    label: "微信",
+    href: "#",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5" aria-hidden="true">
+        <path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 0 0 .167-.054l1.903-1.114a.864.864 0 0 1 .717-.098 10.16 10.16 0 0 0 2.837.403c.276 0 .543-.027.811-.05-.857-2.578.157-4.972 1.932-6.446 1.703-1.415 3.882-1.98 5.853-1.838-.576-3.583-4.196-6.348-8.596-6.348zM5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178 1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18zm5.34 2.867c-1.797-.052-3.746.512-5.28 1.786-1.72 1.428-2.687 3.72-1.78 6.22.942 2.453 3.666 4.229 6.884 4.229.826 0 1.622-.12 2.361-.336a.722.722 0 0 1 .598.082l1.584.926a.272.272 0 0 0 .14.047c.134 0 .24-.111.24-.247 0-.06-.023-.12-.038-.177l-.327-1.233a.582.582 0 0 1-.023-.156.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982z" />
+      </svg>
+    ),
+  },
 ];
 
 export default function Footer() {
   return (
-    <footer className="border-t border-gray-200 dark:border-gray-700 px-6 py-10 sm:px-12 md:px-20 lg:px-28 bg-cream dark:bg-gray-900">
-      <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+    <footer className="bg-white px-6 py-12 text-gray-900 sm:px-12 md:px-20 lg:px-28">
+      {/* Link matrix */}
+      <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
+        {FOOTER_COLUMNS.map((col) => (
+          <div key={col.title}>
+            <h3 className="mb-4 text-[14px] font-semibold text-gray-900">{col.title}</h3>
+            <ul className="space-y-2.5">
+              {col.links.map((l) => (
+                <li key={l.href + l.label}>
+                  <a
+                    href={l.href}
+                    className="text-[13px] text-blue-600 transition-colors hover:text-blue-500"
+                  >
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+
+        {/* Social media icons */}
+        <div>
+          <h3 className="mb-4 text-[14px] font-semibold text-gray-900">关注我们</h3>
+          <div className="flex flex-wrap gap-3">
+            {SOCIAL_LINKS.map((s) => (
+              <a
+                key={s.label}
+                href={s.href}
+                aria-label={s.label}
+                className="flex h-10 w-10 items-center justify-center rounded-lg border border-gray-100 bg-gray-50 text-gray-500 transition-colors hover:border-blue-200 hover:bg-blue-50 hover:text-blue-500"
+              >
+                {s.icon}
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Brand + capsule subscribe */}
+      <div className="mt-12 flex flex-col gap-8 border-t border-gray-100 pt-8 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex items-center gap-3">
-          <Logo className="h-7 w-7" />
+          <Logo className="h-8 w-8" />
           <div>
-            <div className="text-[14px] font-semibold text-gray-900 dark:text-gray-100">
-              wismira 具身数据社区
-            </div>
-            <div className="mt-1 text-[12px] text-gray-500 dark:text-gray-400">
+            <div className="text-[15px] font-semibold text-gray-900">wismira 具身数据社区</div>
+            <div className="text-[12px] text-gray-500">
               汇聚具身数据产业力量，共建开放协作社区。
             </div>
           </div>
         </div>
-        <div className="flex flex-wrap gap-5">
-          {FOOTER_LINKS.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              className="text-[13px] font-medium text-gray-700 transition-colors duration-200 hover:text-gray-900 dark:text-gray-300 dark:hover:text-gray-100"
-            >
-              {l.label}
-            </a>
-          ))}
-        </div>
+
+        <form
+          className="flex w-full max-w-md items-center gap-2 lg:w-auto"
+          onSubmit={(e) => e.preventDefault()}
+        >
+          <input
+            type="email"
+            placeholder="输入邮箱地址"
+            className="w-full rounded-full border border-gray-200 bg-gray-50 px-4 py-2.5 text-[13px] text-gray-900 placeholder:text-gray-400 focus:border-blue-500 focus:outline-none"
+          />
+          <button
+            type="submit"
+            className="shrink-0 rounded-full bg-blue-500 px-5 py-2.5 text-[13px] font-semibold text-white transition-colors hover:bg-blue-600"
+          >
+            订阅
+          </button>
+        </form>
       </div>
-      <div className="mt-8 border-t border-gray-100 dark:border-gray-700 pt-5 text-[12px] text-gray-500 dark:text-gray-400 flex flex-col sm:flex-row sm:justify-between gap-2">
+
+      {/* Bottom bar */}
+      <div className="mt-8 flex flex-col gap-3 border-t border-gray-100 pt-6 text-[12px] text-gray-500 sm:flex-row sm:justify-between">
         <span>© 2026 wismira 具身数据社区 · 数据驱动 · 开放协作</span>
-        <span className="flex gap-4">
-          <a href="#/compliance" className="hover:text-gray-700 dark:hover:text-gray-300">隐私协议</a>
-          <span className="text-gray-300 dark:text-gray-600">|</span>
-          <a href="#/compliance" className="hover:text-gray-700 dark:hover:text-gray-300">人体数据采集声明</a>
-          <span className="text-gray-300 dark:text-gray-600">|</span>
-          <a href="#/compliance" className="hover:text-gray-700 dark:hover:text-gray-300">授权使用协议</a>
+        <span className="flex flex-wrap gap-4">
+          <a href="#/compliance" className="hover:text-gray-900">
+            隐私协议
+          </a>
+          <a href="#/compliance" className="hover:text-gray-900">
+            人体数据采集声明
+          </a>
+          <a href="#/compliance" className="hover:text-gray-900">
+            授权使用协议
+          </a>
         </span>
       </div>
     </footer>

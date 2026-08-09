@@ -1,5 +1,6 @@
-import { Building2, Truck, Database, BookOpen, Cpu, Wifi, Camera, HardDrive, type LucideIcon } from "lucide-react";
+import { Building2, Truck, Database, BookOpen, Cpu, Wifi, Camera, HardDrive, Check, Megaphone, type LucideIcon } from "lucide-react";
 import Hero from "../components/Hero";
+import { cbBtn } from "../components/ui/button";
 import { useScrollReveal } from "../hooks/useScrollReveal";
 import { useApprovedSuppliers } from "../data/SupplierStore";
 import { useCompanyStore } from "../data/CompanyStore";
@@ -26,7 +27,7 @@ const SHOWCASE: ShowcaseItem[] = [
       "标准化采集流程文档，降低采集门槛",
       "社区供应商提供场地 + 设备一站式服务",
     ],
-    imageUrl: "https://placehold.co/600x400/0d9488/ffffff?text=Multi-Modal+Collection",
+    imageUrl: "https://placehold.co/600x400/0052ff/ffffff?text=Multi-Modal+Collection",
   },
   {
     icon: Cpu,
@@ -37,7 +38,7 @@ const SHOWCASE: ShowcaseItem[] = [
       "内置 Sim2Real 迁移验证报告",
       "覆盖工业、家庭、仓储等 50+ 场景模板",
     ],
-    imageUrl: "https://placehold.co/600x400/2563eb/ffffff?text=Simulation+Pipeline",
+    imageUrl: "https://placehold.co/600x400/0052ff/ffffff?text=Simulation+Pipeline",
     reverse: true,
   },
   {
@@ -49,7 +50,7 @@ const SHOWCASE: ShowcaseItem[] = [
       "标注一致性 ≥ 95%，可定制质量标准",
       "交互式标注（DAgger）支持策略迭代优化",
     ],
-    imageUrl: "https://placehold.co/600x400/9333ea/ffffff?text=Data+Annotation",
+    imageUrl: "https://placehold.co/600x400/0046db/ffffff?text=Data+Annotation",
   },
 ];
 
@@ -102,19 +103,22 @@ export default function Home() {
                 <a
                   key={q.href}
                   href={q.href}
-                  className="group flex flex-col gap-3 rounded-card border border-gray-100 dark:border-gray-700 bg-white dark:bg-gray-800 p-5 shadow-soft transition-all duration-200 hover:-translate-y-1 hover:shadow-lift"
+                  className="group flex flex-col gap-3 rounded-card bg-blue-500 dark:bg-blue-600 p-5 transition-all duration-200 hover:-translate-y-1 hover:bg-blue-600 dark:hover:bg-blue-500"
                   style={{ transitionDelay: i * 80 + "ms" }}
                 >
-                  <span className="flex h-10 w-10 items-center justify-center rounded-card bg-blue-50 dark:bg-blue-900/30 text-blue-500 group-hover:scale-110 transition-transform duration-200">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-card bg-white/15 text-white group-hover:scale-110 transition-transform duration-200">
                     <Icon size={20} strokeWidth={2} />
                   </span>
                   <div>
-                    <span className="text-[14px] font-semibold text-gray-900 dark:text-gray-100">{q.title}</span>
-                    <span className="mt-1 block text-[12px] leading-relaxed text-gray-500 dark:text-gray-400">{q.desc}</span>
+                    <span className="text-[14px] font-semibold text-white">{q.title}</span>
+                    <span className="mt-1 block text-[12px] leading-relaxed text-white/80">{q.desc}</span>
                   </div>
                   <span className="mt-auto inline-flex items-center justify-between">
-                    <span className="text-[11px] font-medium text-gray-400 dark:text-gray-500">{q.stat}</span>
-                    <span className="text-[13px] font-medium text-blue-500 transition-transform duration-200 group-hover:translate-x-1">→</span>
+                    <span className="text-[11px] font-medium font-mono text-blue-100">{q.stat}</span>
+                    <span className={cbBtn("white", "sm") + " pointer-events-none"}>
+                      进入
+                      <span className="inline-block transition-transform duration-200 group-hover:translate-x-0.5">→</span>
+                    </span>
                   </span>
                 </a>
               );
@@ -126,14 +130,14 @@ export default function Home() {
       {/* ─── 供应商入驻 CTA — 醒目入口 ─── */}
       <section className="bg-cream dark:bg-gray-900 px-6 py-8 sm:px-12 md:px-20 lg:px-28">
         <AnimateSection>
-          <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-blue-600 via-blue-500 to-teal-500 p-8 sm:p-10 lg:p-12">
+          <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-blue-700 via-blue-500 to-blue-400 p-8 sm:p-10 lg:p-12">
             {/* Decorative circles */}
             <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/10" />
             <div className="absolute -left-6 -bottom-6 h-24 w-24 rounded-full bg-white/8" />
             <div className="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
               <div className="flex-1">
-                <span className="inline-block rounded-full bg-white/20 px-3 py-1 text-[11px] font-medium text-white mb-3 backdrop-blur-sm">
-                  🚀 供应商招募
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1 text-[11px] font-medium text-white mb-3 backdrop-blur-sm">
+                  <Megaphone size={11} /> 供应商招募
                 </span>
                 <h2 className="text-[1.5rem] font-bold text-white sm:text-[1.75rem] lg:text-[2rem] leading-tight">
                   拥有采集能力、数据集或场地设备？
@@ -142,24 +146,20 @@ export default function Home() {
                   入驻 wismira 具身数据社区，展示你的数据采集服务、仿真平台、标注能力或场地设备资源。连接行业头部企业与科研机构，获取商业合作机会。
                 </p>
                 <div className="mt-4 flex flex-wrap gap-3 text-[13px] text-white/70">
-                  <span>✅ 免费入驻展示</span>
-                  <span>✅ 平台审核认证</span>
-                  <span>✅ 直达企业客户</span>
-                  <span>✅ 数据集变现</span>
+                  <span className="inline-flex items-center gap-1.5"><Check size={13} className="text-blue-200" />免费入驻展示</span>
+                  <span className="inline-flex items-center gap-1.5"><Check size={13} className="text-blue-200" />平台审核认证</span>
+                  <span className="inline-flex items-center gap-1.5"><Check size={13} className="text-blue-200" />直达企业客户</span>
+                  <span className="inline-flex items-center gap-1.5"><Check size={13} className="text-blue-200" />数据集变现</span>
                 </div>
               </div>
               <div className="flex shrink-0 flex-col sm:flex-row gap-3">
-                <a
-                  href="#/register"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-8 py-3.5 text-[15px] font-bold text-blue-600 hover:bg-white/95 transition-all hover:shadow-lg hover:shadow-white/20 hover:-translate-y-0.5"
-                >
-                  立即入驻 →
+                <a href="#/register" className={"group " + cbBtn("white", "lg")}>
+                  立即入驻
+                  <span className="inline-block transition-transform duration-200 group-hover:translate-x-0.5">→</span>
                 </a>
-                <a
-                  href="#/suppliers"
-                  className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-white/40 bg-transparent px-8 py-3.5 text-[15px] font-bold text-white hover:bg-white/10 transition-all hover:border-white/60"
-                >
+                <a href="#/suppliers" className={"group " + cbBtn("white", "lg")}>
                   查看已有供应商
+                  <span className="inline-block transition-transform duration-200 group-hover:translate-x-0.5">→</span>
                 </a>
               </div>
             </div>
@@ -236,17 +236,19 @@ export default function Home() {
       {/* Community CTA */}
       <section className="bg-cream dark:bg-gray-900 px-6 py-16 sm:px-12 md:px-20 lg:px-28">
         <AnimateSection>
-          <div className="rounded-2xl bg-gradient-to-r from-blue-500 to-teal-500 p-8 sm:p-12 text-center text-white">
+          <div className="rounded-2xl bg-gradient-to-r from-blue-600 to-blue-400 p-8 sm:p-12 text-center text-white">
             <h2 className="text-[1.5rem] font-bold sm:text-[2rem]">加入 wismira 具身数据社区</h2>
             <p className="mt-3 text-[14px] text-white/80 max-w-lg mx-auto">
               无论你是数据采购企业、采集供应商，还是高校科研团队 — 这里都有你的位置。
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
-              <a href="#/companies" className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-[14px] font-semibold text-gray-900 hover:bg-white/90 transition-colors">
-                浏览企业名录 →
+              <a href="#/companies" className={"group " + cbBtn("white", "md")}>
+                浏览企业名录
+                <span className="inline-block transition-transform duration-200 group-hover:translate-x-0.5">→</span>
               </a>
-              <a href="#/suppliers" className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/10 px-6 py-3 text-[14px] font-semibold text-white hover:bg-white/20 transition-colors backdrop-blur-sm">
-                探索供应商 →
+              <a href="#/suppliers" className={"group " + cbBtn("white", "md")}>
+                探索供应商
+                <span className="inline-block transition-transform duration-200 group-hover:translate-x-0.5">→</span>
               </a>
             </div>
           </div>

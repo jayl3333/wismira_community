@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
-import { ArrowLeft, Send, Save, Eye, EyeOff } from "lucide-react";
+import { AlertTriangle, ArrowLeft, CheckCircle, Eye, EyeOff, Lightbulb, Save, Send } from "lucide-react";
 import { TAG_POOL } from "../data/tagPool";
 import { QA_CATEGORIES, type QaCategory, type QaDraft } from "../types/qa";
+import { cbBtn } from "../components/ui/button";
 
 const DRAFT_KEY = "wismira-qa-draft";
 
@@ -56,10 +57,10 @@ export default function QaAskPage() {
   if (submitted) return (
     <div className="min-h-screen flex items-center justify-center bg-cream dark:bg-gray-900 pt-20">
       <div className="text-center">
-        <div className="text-4xl mb-4">✅</div>
+        <CheckCircle size={44} className="mx-auto mb-4 text-blue-500" />
         <p className="text-[16px] font-semibold text-gray-900 dark:text-gray-100">问题已提交</p>
-        <p className="mt-2 text-[13px] text-gray-500">⚠️ 后端需落地：问题提交API + 内容审核</p>
-        <a href="#/qa" className="mt-6 inline-flex items-center gap-2 rounded-full bg-blue-500 px-5 py-2.5 text-[13px] font-medium text-white">返回问答</a>
+        <p className="mt-2 flex items-center justify-center gap-1.5 text-[13px] text-gray-500"><AlertTriangle size={13} className="text-amber-500" /> 后端需落地：问题提交API + 内容审核</p>
+        <a href="#/qa" className={cbBtn("primary","sm") + " mt-6"}>返回问答</a>
       </div>
     </div>
   );
@@ -90,7 +91,7 @@ export default function QaAskPage() {
               {QA_CATEGORIES.map((c) => (
                 <button key={c.key} type="button" onClick={() => setCategory(c.key)}
                   className={"flex items-center gap-1.5 rounded-lg border px-3 py-2.5 text-[12px] font-medium transition-colors " + (category === c.key ? "border-blue-500 bg-blue-50 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400" : "border-gray-200 dark:border-gray-600 text-gray-600 dark:text-gray-400 hover:border-gray-300")}>
-                  {c.icon} {c.label}
+                  <c.icon size={13} className="inline" /> {c.label}
                 </button>
               ))}
             </div>
@@ -109,7 +110,7 @@ export default function QaAskPage() {
             <textarea value={content} onChange={(e) => setContent(e.target.value)} rows={10}
               placeholder={"## 环境\n- 硬件型号：...\n- 软件版本：...\n- 配置参数：...\n\n## 现象\n具体描述遇到的问题\n\n## 已尝试\n已排查的步骤和结果\n\n## 期望\n希望达到的效果"}
               className="w-full rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 px-4 py-3 text-[13px] font-mono outline-none focus:border-blue-500 resize-none" />
-            <p className="mt-1 text-[11px] text-gray-400">💡 使用 Markdown 格式，支持代码块、列表、图片URL。Ctrl+S 保存草稿。</p>
+            <p className="mt-1 text-[11px] text-gray-400"><Lightbulb size={12} className="inline" /> 使用 Markdown 格式，支持代码块、列表、图片URL。Ctrl+S 保存草稿。</p>
           </div>
 
           {/* Tags */}
@@ -136,7 +137,7 @@ export default function QaAskPage() {
           {/* Anonymous toggle */}
           <div className="flex items-center gap-3">
             <button type="button" onClick={() => setAnonymous(!anonymous)}
-              className={"inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[12px] font-medium transition-colors " + (anonymous ? "bg-purple-100 text-purple-600 dark:bg-purple-900/30 dark:text-purple-400" : "bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300")}>
+              className={"inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[12px] font-medium transition-colors " + (anonymous ? "bg-blue-100 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400" : "bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300")}>
               {anonymous ? <EyeOff size={13} /> : <Eye size={13} />}
               {anonymous ? "匿名提问" : "实名提问"}
             </button>
@@ -145,8 +146,8 @@ export default function QaAskPage() {
 
           {/* Submit */}
           <div className="flex items-center justify-between pt-2">
-            <span className="text-[11px] text-gray-400">⚠️ 后端需落地：提问API + 内容审核 + 图片OSS上传</span>
-            <button type="submit" disabled={!canSubmit} className="inline-flex items-center gap-2 rounded-full bg-blue-500 px-6 py-3 text-[14px] font-medium text-white hover:bg-blue-600 disabled:opacity-50"><Send size={14} /> 发布问题</button>
+            <span className="flex items-center gap-1 text-[11px] text-gray-400"><AlertTriangle size={11} className="text-amber-500" /> 后端需落地：提问API + 内容审核 + 图片OSS上传</span>
+            <button type="submit" disabled={!canSubmit} className={cbBtn("primary","md")}><Send size={14} /> 发布问题</button>
           </div>
         </form>
       </div>

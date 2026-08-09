@@ -2,6 +2,8 @@ import { useState } from "react";
 import PageHeader from "../components/PageHeader";
 import ApplyModal from "../components/ApplyModal";
 import type { Company } from "../types/company";
+import { Inbox } from "lucide-react";
+import { cbBtn } from "../components/ui/button";
 
 type Props = {
   onOpen: (c: Company) => void;
@@ -28,7 +30,7 @@ export default function ResourcesPage({ onOpen: _onOpen }: Props) {
       <div className="bg-cream dark:bg-gray-900 px-6 pb-8 sm:px-12 md:px-20 lg:px-28">
         <button
           onClick={() => setApplyOpen(true)}
-          className="group inline-flex items-center gap-2 rounded-full bg-blue-500 px-5 py-2.5 text-[13px] font-medium text-white transition-colors hover:bg-blue-600"
+          className={cbBtn("primary","sm") + " group"}
         >
           申请入驻
           <span className="inline-block transition-transform duration-200 group-hover:translate-x-0.5">
@@ -40,7 +42,7 @@ export default function ResourcesPage({ onOpen: _onOpen }: Props) {
       {/* Empty state — resource companies not yet populated */}
       <div className="px-6 pb-16 sm:px-12 md:px-20 lg:px-28">
         <div className="rounded-card border border-dashed border-gray-300 dark:border-gray-600 bg-white/60 dark:bg-gray-800/60 px-6 py-14 text-center">
-          <div className="text-2xl">📭</div>
+          <div className="text-2xl text-gray-300"><Inbox size={28} /></div>
           <p className="mt-3 text-[14px] font-medium text-gray-900 dark:text-gray-100">
             暂无资源公司信息
           </p>

@@ -21,7 +21,7 @@ export const MOCK_ARTICLES: KnowledgeArticle[] = [
     content: CONTENT.ka001, authorId: "u-002", authorName: "深蓝数据工场", supplierId: "sup-001",
     relatedDatasetIds: ["ds-001", "ds-002"], pinned: false,
     category: "tutorial", tags: ["数据采集", "RGB-D", "力觉"],
-    coverUrl: "https://placehold.co/800x400/0d9488/ffffff?text=Dual-Arm+Practices",
+    coverUrl: "https://placehold.co/800x400/0052ff/ffffff?text=Dual-Arm+Practices",
     publishedAt: "2026-08-01", pvCount: 3820,
   },
   {
@@ -30,7 +30,7 @@ export const MOCK_ARTICLES: KnowledgeArticle[] = [
     content: CONTENT.ka002, authorId: "u-003", authorName: "万象仿真平台", supplierId: "sup-003",
     relatedDatasetIds: ["ds-004"], pinned: false,
     category: "tutorial", tags: ["仿真生成", "Sim2Real", "域随机化"],
-    coverUrl: "https://placehold.co/800x400/2563eb/ffffff?text=Sim2Real+Methodology",
+    coverUrl: "https://placehold.co/800x400/0052ff/ffffff?text=Sim2Real+Methodology",
     publishedAt: "2026-07-25", pvCount: 5100,
   },
   {
@@ -39,7 +39,7 @@ export const MOCK_ARTICLES: KnowledgeArticle[] = [
     content: CONTENT.ka003, authorId: "u-001", authorName: "wismira 编辑", supplierId: undefined,
     relatedDatasetIds: [], pinned: true,
     category: "paper", tags: ["基准", "多模态", "开源"],
-    coverUrl: "https://placehold.co/800x400/9333ea/ffffff?text=Benchmark+Survey+2026",
+    coverUrl: "https://placehold.co/800x400/0046db/ffffff?text=Benchmark+Survey+2026",
     publishedAt: "2026-07-20", pvCount: 7200,
   },
   {
@@ -48,7 +48,7 @@ export const MOCK_ARTICLES: KnowledgeArticle[] = [
     content: CONTENT.ka004, authorId: "u-004", authorName: "极目实验室", supplierId: "sup-002",
     relatedDatasetIds: ["ds-003", "ds-006"], pinned: false,
     category: "case-study", tags: ["实验场地", "设备共享", "科研合作"],
-    coverUrl: "https://placehold.co/800x400/16a34a/ffffff?text=Joint+Lab+Model",
+    coverUrl: "https://placehold.co/800x400/115e59/ffffff?text=Joint+Lab+Model",
     publishedAt: "2026-07-15", pvCount: 2400,
   },
   {
@@ -57,7 +57,7 @@ export const MOCK_ARTICLES: KnowledgeArticle[] = [
     content: CONTENT.ka005, authorId: "u-004", authorName: "极目实验室", supplierId: "sup-002",
     relatedDatasetIds: ["ds-006"], pinned: false,
     category: "tutorial", tags: ["触觉", "力觉", "科研合作"],
-    coverUrl: "https://placehold.co/800x400/ea580c/ffffff?text=Tactile+Calibration",
+    coverUrl: "https://placehold.co/800x400/14b8a6/ffffff?text=Tactile+Calibration",
     publishedAt: "2026-07-10", pvCount: 1800,
   },
   {
@@ -66,7 +66,7 @@ export const MOCK_ARTICLES: KnowledgeArticle[] = [
     content: CONTENT.ka006, authorId: "u-001", authorName: "wismira 编辑", supplierId: undefined,
     relatedDatasetIds: [], pinned: true,
     category: "news", tags: ["多模态", "仿真", "开源"],
-    coverUrl: "https://placehold.co/800x400/db2777/ffffff?text=2026+Mid-Year+Report",
+    coverUrl: "https://placehold.co/800x400/134e4a/ffffff?text=2026+Mid-Year+Report",
     publishedAt: "2026-07-01", pvCount: 9100,
   },
 ];

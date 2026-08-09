@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { X, User, Lock, Eye, EyeOff, AlertCircle } from "lucide-react";
+import { X, User, Lock, Eye, EyeOff, AlertCircle, KeyRound } from "lucide-react";
 import { useAuth } from "../hooks/useAuth";
+import { cbBtn } from "./ui/button";
 
 type Props = { open: boolean; onClose: () => void };
 
@@ -55,9 +56,9 @@ export default function LoginModal({ open, onClose }: Props) {
 
         {isLoggedIn ? (
           <div className="space-y-4">
-            <div className="rounded-lg bg-gray-50 dark:bg-gray-900 p-4 text-[13px] text-gray-600 dark:text-gray-300 space-y-1">
-              <div>👤 {auth.userName}</div>
-              <div>🔑 角色：{auth.role === "admin" ? "管理员" : auth.role === "supplier" ? "供应商" : "普通用户"}</div>
+            <div className="rounded-lg bg-gray-50 dark:bg-gray-900 p-4 text-[13px] text-gray-600 dark:text-gray-300 space-y-2">
+              <div className="flex items-center gap-1.5"><User size={13} className="text-gray-400" /> {auth.userName}</div>
+              <div className="flex items-center gap-1.5"><KeyRound size={13} className="text-gray-400" /> 角色：{auth.role === "admin" ? "管理员" : auth.role === "supplier" ? "供应商" : "普通用户"}</div>
               {auth.role === "admin" && <div className="mt-2"><a href="#/admin/dashboard" className="text-blue-500 hover:underline" onClick={close}>进入管理后台 →</a></div>}
             </div>
             <button onClick={handleLogout} className="w-full rounded-full border border-red-200 dark:border-red-800 px-5 py-2.5 text-[13px] font-medium text-red-500 hover:bg-red-50 dark:hover:bg-red-900/30 transition-colors">
@@ -92,7 +93,7 @@ export default function LoginModal({ open, onClose }: Props) {
                 </button>
               </div>
             </div>
-            <button type="submit" disabled={!username.trim() || !password} className="w-full rounded-full bg-blue-500 px-5 py-2.5 text-[13px] font-medium text-white hover:bg-blue-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors">
+            <button type="submit" disabled={!username.trim() || !password} className={cbBtn("primary","sm") + " w-full"}>
               登录
             </button>
             <div className="rounded-lg bg-gray-50 dark:bg-gray-900 p-3 text-[11px] text-gray-400 dark:text-gray-500 leading-relaxed">

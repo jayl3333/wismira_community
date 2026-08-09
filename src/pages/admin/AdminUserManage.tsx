@@ -5,6 +5,7 @@ import ConfirmDialog from "../../components/ConfirmDialog";
 import UserFormModal from "../../components/admin/UserFormModal";
 import { useToast } from "../../components/Toast";
 import { UserRole, ROLE_LABELS } from "../../types/admin";
+import { cbBtn } from "../../components/ui/button";
 
 type MockUser = { id: string; username: string; role: UserRole; email: string; createAt: string };
 
@@ -45,7 +46,7 @@ export default function AdminUserManagePage() {
           <input type="text" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="搜索用户名……"
             className="w-full rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-900 pl-3 pr-3 py-2 text-[13px] outline-none focus:border-blue-500" />
         </div>
-        <button onClick={() => setFormOpen(true)} className="inline-flex items-center gap-1.5 rounded-lg bg-blue-500 px-3.5 py-2 text-[12px] font-medium text-white hover:bg-blue-600 transition-colors"><Plus size={14} /> 新增用户</button>
+        <button onClick={() => setFormOpen(true)} className={cbBtn("primary","sm")}><Plus size={14} /> 新增用户</button>
       </div>
 
       <div className="overflow-hidden rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900">

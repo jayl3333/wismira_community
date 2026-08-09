@@ -1,5 +1,8 @@
 /** Q&A 问答社区类型 v2 — 文件路径: src/types/qa.ts */
 
+import type { LucideIcon } from "lucide-react";
+import { Camera, Radio, Hand, Bot, Plug, RefreshCw, Wrench, MessageSquare } from "lucide-react";
+
 /** 八大技术分类 */
 export type QaCategory =
   | "multi-camera"    // 多目相机标定
@@ -11,15 +14,15 @@ export type QaCategory =
   | "hardware-setup"   // 硬件搭建
   | "other";           // 其他
 
-export const QA_CATEGORIES: { key: QaCategory; label: string; icon: string }[] = [
-  { key: "multi-camera", label: "多目相机标定", icon: "📷" },
-  { key: "imu-collection", label: "IMU采集", icon: "📡" },
-  { key: "tactile-glove", label: "手部触觉手套", icon: "🖐️" },
-  { key: "dataset-training", label: "数据集训练", icon: "🤖" },
-  { key: "embedded-driver", label: "嵌入式驱动研发", icon: "🔌" },
-  { key: "sim2real", label: "仿真迁移", icon: "🔄" },
-  { key: "hardware-setup", label: "硬件搭建", icon: "🔧" },
-  { key: "other", label: "其他", icon: "💬" },
+export const QA_CATEGORIES: { key: QaCategory; label: string; icon: LucideIcon }[] = [
+  { key: "multi-camera", label: "多目相机标定", icon: Camera },
+  { key: "imu-collection", label: "IMU采集", icon: Radio },
+  { key: "tactile-glove", label: "手部触觉手套", icon: Hand },
+  { key: "dataset-training", label: "数据集训练", icon: Bot },
+  { key: "embedded-driver", label: "嵌入式驱动研发", icon: Plug },
+  { key: "sim2real", label: "仿真迁移", icon: RefreshCw },
+  { key: "hardware-setup", label: "硬件搭建", icon: Wrench },
+  { key: "other", label: "其他", icon: MessageSquare },
 ];
 
 /** 回答者身份标识 */

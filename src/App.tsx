@@ -201,7 +201,7 @@ export default function App() {
       {route.view === "admin-links" && <AdminLinksPage />}
       {route.view === "admin-reports" && <AdminReportsPage />}
 
-      {!isAdmin && <Footer />}
+      {route.view === "home" && <Footer />}
 
       <LoginModal open={loginOpen} onClose={() => setLoginOpen(false)} />
     </div>

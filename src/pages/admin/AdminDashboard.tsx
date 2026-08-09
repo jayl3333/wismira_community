@@ -21,15 +21,15 @@ export default function AdminDashboardPage() {
   const adminStats = [
     { label: "供应商总数", value: suppliers.length, icon: Users, color: "text-blue-500", bg: "bg-blue-50 dark:bg-blue-900/30" },
     { label: "待审核", value: pendingCount, icon: Eye, color: "text-amber-500", bg: "bg-amber-50 dark:bg-amber-900/30" },
-    { label: "入驻企业", value: companies.length, icon: TrendingUp, color: "text-teal-500", bg: "bg-teal-50 dark:bg-teal-900/30" },
-    { label: "数据集", value: datasets.length, icon: Database, color: "text-purple-500", bg: "bg-purple-50 dark:bg-purple-900/30" },
+    { label: "入驻企业", value: companies.length, icon: TrendingUp, color: "text-blue-500", bg: "bg-blue-50 dark:bg-blue-900/30" },
+    { label: "数据集", value: datasets.length, icon: Database, color: "text-blue-500", bg: "bg-blue-50 dark:bg-blue-900/30" },
   ];
 
   // Supplier stats
   const supplierStats = mySupplier ? [
     { label: "我的数据集", value: myDatasets.length, icon: Database, color: "text-blue-500", bg: "bg-blue-50 dark:bg-blue-900/30" },
-    { label: "页面浏览", value: mySupplier.pvCount, icon: Eye, color: "text-teal-500", bg: "bg-teal-50 dark:bg-teal-900/30" },
-    { label: "咨询消息", value: mySupplier.inquiryCount, icon: MessageCircle, color: "text-purple-500", bg: "bg-purple-50 dark:bg-purple-900/30" },
+    { label: "页面浏览", value: mySupplier.pvCount, icon: Eye, color: "text-blue-500", bg: "bg-blue-50 dark:bg-blue-900/30" },
+    { label: "咨询消息", value: mySupplier.inquiryCount, icon: MessageCircle, color: "text-blue-500", bg: "bg-blue-50 dark:bg-blue-900/30" },
     { label: "审核状态", value: mySupplier.auditStatus === "approved" ? "已通过" : "审核中", icon: FileText, color: mySupplier.auditStatus === "approved" ? "text-green-500" : "text-amber-500", bg: mySupplier.auditStatus === "approved" ? "bg-green-50 dark:bg-green-900/30" : "bg-amber-50 dark:bg-amber-900/30" },
   ] : [];
 
@@ -97,7 +97,7 @@ export default function AdminDashboardPage() {
                   <div className="flex-1 min-w-0">
                     <div className="text-[13px] font-medium text-gray-900 dark:text-gray-100 truncate">{ds.name}</div>
                   </div>
-                  <span className="text-[11px] text-gray-400">👁 {ds.pvCount.toLocaleString()}</span>
+                  <span className="text-[11px] text-gray-400"><Eye size={13} className="inline" /> {ds.pvCount.toLocaleString()}</span>
                 </div>
               ))}
             </div>
@@ -125,11 +125,11 @@ export default function AdminDashboardPage() {
                 <span className="text-[13px] font-medium text-gray-900 dark:text-gray-100">编辑我的资料</span>
               </a>
               <a href="#/admin/dataset-my" className="flex items-center gap-3 rounded-lg border border-gray-100 dark:border-gray-700 p-4 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
-                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-purple-50 dark:bg-purple-900/30 text-purple-500"><Database size={16} /></span>
+                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 dark:bg-blue-900/30 text-blue-500"><Database size={16} /></span>
                 <span className="text-[13px] font-medium text-gray-900 dark:text-gray-100">管理我的数据集</span>
               </a>
               <a href={"#/supplier/" + (mySupplierId ?? "")} className="flex items-center gap-3 rounded-lg border border-gray-100 dark:border-gray-700 p-4 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
-                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-teal-50 dark:bg-teal-900/30 text-teal-500"><Eye size={16} /></span>
+                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 dark:bg-blue-900/30 text-blue-500"><Eye size={16} /></span>
                 <span className="text-[13px] font-medium text-gray-900 dark:text-gray-100">预览我的前台页面</span>
               </a>
             </div>
